@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Ministry Journeys of Jesus</title>
+<meta name="description" content="Every stop of the ministry of Jesus across Matthew, Mark, Luke and John, on a first-century map. Each mile and hour is computed, and the formulas are open to inspect.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315161a'/%3E%3Cpath d='M8 23c4-1 3-7 8-8s4-6 8-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='8' r='3' fill='%23eda100'/%3E%3C/svg%3E">
+<script>
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('mj.theme'); } catch (e) {}
+  var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+})();
+</script>
+<style>
+/*__FONTS__*/
+/*__CSS__*/
+</style>
+</head>
+<body>
+<!--
+THESIS: The journey is drawn in ink on a white plate, and every figure is a door into its formula. It refuses the dashboard of equal cards: the map leads and the numbers hang off it.
+OWN-WORLD: White ground, near-black ink, warm-slate hairlines. Libre Franklin throughout, with atlas lettering on the map (tracked caps for regions, italic for water). Three validated data hues for culture, each with its own pin shape; gold pennants for feasts. A dotted underline marks any figure with math behind it.
+STORY: The reader sees where he went, plays it in order, opens a stop, opens a number, and can check it.
+FIRST VIEWPORT: At 390px: title bar, one sentence, four live totals in a ruled strip, the map plate at half the screen with the route in ink, then the play button and the timeline.
+FORM: Brief-pinned. The specification fixes the palette, the composition and the components, so no concept roll was run.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.6.6 0 0 0 .92.5l10.6-6.8a.6.6 0 0 0 0-1L8.92 4.7A.6.6 0 0 0 8 5.2z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8 8 0 1 1 9.8 4a6.4 6.4 0 0 0 10.2 10.2z"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M5.5 9.5L12 16l6.5-6.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9.5"/></symbol>
+  <symbol id="i-wait" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-5.6 6.5-10.6a6.5 6.5 0 1 0-13 0C5.500 15.4 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M4.5 7h2M4.5 12h2M4.5 17h2M10 7h9.5M10 12h9.5M10 17h9.5"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the map</a>
+<header class="top">
+  <div class="top-in">
+    <h1>The Ministry Journeys of Jesus</h1>
+    <nav class="toc" aria-label="Sections"><a href="#stops-block">Stops</a><a href="#numbers">Numbers</a><a href="#differ">Differences</a><a href="#method">Method</a></nav>
+    <button class="icon-btn" id="tour-btn" type="button" aria-label="Run the guided tour"><svg class="i"><use href="#i-compass"/></svg></button>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to the dark theme"><svg class="i i-moon"><use href="#i-moon"/></svg><svg class="i i-sun"><use href="#i-sun"/></svg></button>
+  </div>
+</header>
+
+<main class="shell" id="main">
+  <p class="dek" id="dek"></p>
+
+  <section class="kpis" id="kpis" aria-label="Travel totals"></section>
+
+  <section class="stage" aria-label="Map of the journey">
+    <div class="map" id="map">
+      <svg id="svg" role="group" tabindex="0" aria-label="Map of the land in the first century. Use the arrow keys to move between places and Enter to open one.">
+        <defs>
+          <clipPath id="landclip"><path id="landclip-path"/></clipPath>
+          <pattern id="mix" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="3.5" height="7" fill="var(--jewish)"/><rect x="3.5" width="3.5" height="7" fill="var(--gentile)"/></pattern>
+        </defs>
+        <g id="geo"><g id="g-land"></g><g id="g-zones" clip-path="url(#landclip)"></g><g id="g-water"></g><g id="g-detail"></g><g id="g-legs"></g><path id="hi-feast" class="hi-feast"/><path id="hi" class="hi"/></g>
+        <g id="g-refs"></g><g id="g-labels"></g><g id="g-pins"></g><g id="g-chev"></g>
+        <g id="me" class="me"><circle class="halo" r="13"/><path d="M0-13.5L4.6-7 -4.6-7z"/><circle class="body" r="6.5"/></g>
+      </svg>
+      <div class="scale" id="scale" aria-hidden="true"><span></span><i></i></div>
+      <div class="mapctl keybox">
+        <div class="keyrow"><button class="pill" id="key-btn" type="button" aria-expanded="false" aria-controls="key"><svg class="i" style="width:16px;height:16px"><use href="#i-key"/></svg>Key</button><button class="pill on" id="map-filter" type="button" hidden></button></div>
+        <ul class="key" id="key" hidden>
+          <li><svg viewBox="0 0 22 14"><path d="M1 7h20" stroke="var(--route)" stroke-width="2" stroke-linecap="round"/></svg>Road, on foot</li>
+          <li><svg viewBox="0 0 22 14"><path d="M1 7h20" stroke="var(--route)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/></svg>Boat crossing</li>
+          <li><svg viewBox="0 0 22 14"><circle cx="11" cy="7" r="5" fill="var(--jewish)"/></svg>Jewish town</li>
+          <li><svg viewBox="0 0 22 14"><path d="M11 .8l6.2 6.2-6.2 6.2L4.8 7z" fill="var(--samaritan)"/></svg>Samaritan town</li>
+          <li><svg viewBox="0 0 22 14"><rect x="6.4" y="2.4" width="9.2" height="9.2" rx="1.2" fill="var(--gentile)"/></svg>Gentile town</li>
+          <li><svg viewBox="0 0 22 14"><path d="M11 2a5 5 0 0 0 0 10z" fill="var(--jewish)"/><path d="M11 2a5 5 0 0 1 0 10z" fill="var(--gentile)"/></svg>Mixed town</li>
+          <li><svg viewBox="0 0 22 14"><path d="M8 13V1l8 3-8 3" fill="var(--gold)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>Feast in Jerusalem</li>
+          <li><svg viewBox="0 0 22 14"><path d="M2 7h18" stroke="var(--gold)" stroke-width="8" stroke-linecap="round"/><path d="M2 7h18" stroke="var(--route)" stroke-width="2.6" stroke-linecap="round"/></svg>Road to a feast</li>
+          <li class="note">Land takes the tint of its region. Hollow pins lie ahead on the road. Outlines are approximate.</li>
+        </ul>
+      </div>
+      <div class="mapctl views"><div class="seg" id="views" role="group" aria-label="Map view">
+        <button type="button" data-view="follow" aria-pressed="false">Follow</button>
+        <button type="button" data-view="all" aria-pressed="true">All</button>
+        <button type="button" data-view="galilee" aria-pressed="false">Galilee</button>
+        <button type="button" data-view="jerusalem" aria-pressed="false">Jerusalem</button>
+      </div></div>
+      <div class="mapctl zoom">
+        <button type="button" id="zoom-in" aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button>
+        <button type="button" id="zoom-out" aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button>
+      </div>
+    </div>
+    <div class="transport" id="transport">
+      <button class="play" id="play" type="button" aria-pressed="false" aria-label="Play the journey"><svg class="i solid i-play"><use href="#i-play"/></svg><svg class="i solid i-pause"><use href="#i-pause"/></svg></button>
+      <div class="track" id="track">
+        <div class="rail" id="rail"><div class="bands" id="bands"></div><div class="thumb" id="thumb"></div></div>
+        <input id="scrub" type="range" min="0" max="64" step="1" value="64" aria-label="Position in the journey">
+      </div>
+      <button class="speed" id="speed" type="button" aria-label="Playback speed, 1 times">1×</button>
+    </div>
+    <div class="chips" id="phases" role="group" aria-label="Jump to a phase"></div>
+  </section>
+
+  <section class="now" id="now" aria-label="Current stop"></section>
+
+  <section class="block" id="stops-block">
+    <h2>The stops</h2>
+    <p class="sub">Six phases, in order. Open any stop to read what happened there.</p>
+    <div class="filter" id="filter"></div>
+    <div id="stoplist"></div>
+  </section>
+
+  <section class="block" id="numbers">
+    <h2>The numbers</h2>
+    <p class="sub">Each figure comes from a formula. Tap one to read its math.</p>
+    <div class="ledger" id="ledger"></div>
+    <div class="part" id="travel"></div>
+    <div class="part" id="culture"></div>
+    <div class="part" id="coverage"></div>
+    <div class="part" id="overlap"></div>
+    <div class="part" id="feasts"></div>
+  </section>
+
+  <section class="block" id="differ">
+    <h2>Where the Gospels differ</h2>
+    <p class="sub">The four accounts agree on the journey and differ in order and detail. Open a card to see how the accounts fit together.</p>
+    <div class="filter" id="diff-filter"></div>
+    <div class="diffs" id="diffs"></div>
+  </section>
+
+  <section class="block" id="method">
+    <h2>How the numbers are made</h2>
+    <p class="sub">Pandas computes every figure. HyperFormula computes each one again from the formulas on this page. The two must match exactly.</p>
+    <div class="part" id="dials" style="padding-top:0"></div>
+    <div class="part" id="assume"></div>
+    <div class="part" id="calib"></div>
+    <div class="part" id="verify"></div>
+    <div class="part" id="notes"></div>
+    <div class="part" id="sources"></div>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<dialog class="drawer" id="drawer" aria-labelledby="d-title">
+  <div class="d-head" id="d-head">
+    <button class="icon-btn" id="d-back" type="button" aria-label="Back" hidden><svg class="i"><use href="#i-left"/></svg></button>
+    <h2 id="d-title" tabindex="-1"></h2>
+    <button class="icon-btn" id="d-close" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="meta" id="d-meta"></div>
+  </div>
+  <div class="d-body" id="d-body"></div>
+</dialog>
+
+<div id="tour-hole" hidden></div>
+<dialog class="tour" id="tour" aria-label="Guided tour">
+  <p id="tour-text"></p>
+  <div class="ctl"><span id="tour-count"></span><button class="btn quiet" id="tour-skip" type="button">Skip</button><button class="btn" id="tour-next" type="button">Next</button></div>
+</dialog>
+<div class="tip" id="tip" hidden></div>
+<noscript><p style="padding:24px">This page draws its map and runs its formulas with JavaScript. Please turn it on to see the journey.</p></noscript>
+
+<script type="application/json" id="data">__DATA__</script>
+<script type="text/plain" id="hf-src">__HF__</script>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

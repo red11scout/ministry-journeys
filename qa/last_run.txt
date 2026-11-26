@@ -1,0 +1,20 @@
+390x844 light
+390x844 dark
+390x844 map
+1440x900 light
+1440x900 dark
+1440x900 map
+deep pass
+slow phone
+
+  390x844 light           69 passed
+  390x844 dark            69 passed
+  390x844 map             11 passed
+  1440x900 light          68 passed
+  1440x900 dark           68 passed
+  1440x900 map            11 passed
+  deep                    13 passed
+  slow phone               1 passed
+  copy                     1 passed
+
+QA PASSED: 311 of 311 checks in 169.2 s on Chrome 158.0.8127.37

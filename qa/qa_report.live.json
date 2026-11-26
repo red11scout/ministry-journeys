@@ -1,0 +1,1979 @@
+{
+ "summary": {
+  "passed": true,
+  "target": "https://ministry-journeys.vercel.app/",
+  "checks": 311,
+  "failed": 0,
+  "browser": "Chrome 158.0.8127.37",
+  "seconds": 171.3,
+  "viewports": [
+   "390x844",
+   "1440x900"
+  ],
+  "themes": [
+   "light",
+   "dark"
+  ],
+  "by_run": {
+   "390x844 light": {
+    "passed": 69,
+    "failed": 0
+   },
+   "390x844 dark": {
+    "passed": 69,
+    "failed": 0
+   },
+   "390x844 map": {
+    "passed": 11,
+    "failed": 0
+   },
+   "1440x900 light": {
+    "passed": 68,
+    "failed": 0
+   },
+   "1440x900 dark": {
+    "passed": 68,
+    "failed": 0
+   },
+   "1440x900 map": {
+    "passed": 11,
+    "failed": 0
+   },
+   "deep": {
+    "passed": 13,
+    "failed": 0
+   },
+   "slow phone": {
+    "passed": 1,
+    "failed": 0
+   },
+   "copy": {
+    "passed": 1,
+    "failed": 0
+   }
+  }
+ },
+ "facts": {
+  "390x844 light": {
+   "journey_drawn_ms": 3219,
+   "engine_ms": 85,
+   "cells": 2785,
+   "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
+   "input_cells_shown": 412
+  },
+  "390x844 dark": {
+   "journey_drawn_ms": 3135,
+   "engine_ms": 83,
+   "cells": 2785,
+   "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
+   "input_cells_shown": 412
+  },
+  "390x844 map": {
+   "all": "17 pins shown, 17 stacked, 27 names, nearest pins 14 px apart",
+   "galilee": "10 pins shown, 4 stacked, 13 names, nearest pins 22 px apart",
+   "jerusalem": "8 pins shown, 0 stacked, 9 names, nearest pins 30 px apart"
+  },
+  "1440x900 light": {
+   "journey_drawn_ms": 3204,
+   "engine_ms": 85,
+   "cells": 2785,
+   "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
+   "input_cells_shown": 412
+  },
+  "1440x900 dark": {
+   "journey_drawn_ms": 3237,
+   "engine_ms": 85,
+   "cells": 2785,
+   "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
+   "input_cells_shown": 412
+  },
+  "1440x900 map": {
+   "all": "19 pins shown, 15 stacked, 29 names, nearest pins 12 px apart",
+   "galilee": "10 pins shown, 1 stacked, 12 names, nearest pins 41 px apart",
+   "jerusalem": "8 pins shown, 0 stacked, 9 names, nearest pins 32 px apart"
+  },
+  "deep": {
+   "slider_points": 3906,
+   "legs": 59,
+   "legs_slowed_by_climb": 33,
+   "longest_shore_stretch_of_a_boat_leg_mi": 0.8
+  },
+  "slow phone": {
+   "drawn": 3721,
+   "paint": 272,
+   "engine": 518
+  },
+  "copy": {
+   "rendered_blocks": 385,
+   "words_rendered": 38854
+  }
+ },
+ "results": [
+  {
+   "run": "390x844 light",
+   "check": "the journey is drawn within five seconds of opening the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the first screen holds the totals, the map and the scrubber",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the four totals read as the build computed them",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the theme follows the system on a first visit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the guided tour opens by itself on a first visit and walks five steps",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "each tour step shows its target with the card clear of it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "finishing the tour closes it, remembers it and leaves three hints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the tour replays from the header, and Skip or Escape closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the theme follows a live change of the system setting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the toggle switches the theme and stores the choice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the stored theme survives a reload and wins over the system setting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the tour stays closed on a later visit and the hints return",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the toggle switches back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the first screen still holds everything with the hints showing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "HyperFormula starts in the page and matches the build on every cell",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the page reports its own audit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "play starts at the first stop, the map follows and the hint goes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the totals count up with the journey",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the route animation holds its frame rate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the speed control cycles 2×, 4×, 1× and pause rests on a whole stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "playback stops itself at the last stop and starts over from the first",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "each phase chip jumps to the first stop of its phase",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "a touch on the timeline moves the journey there",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "map, timeline, totals and stop card agree at each of the 65 stops",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "every feast is marked on the timeline, on the map and in the feast list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the travel chart gives miles and hours by phase",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the cultural footprint matches a recount of the stops",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the four-Gospel matrix, its counts and its unique stops match a recount",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the shared-stops table matches a recount",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "six differences show first and the rest come with one tap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "each Gospel filter dims the right stops, pins, roads and differences, and narrows to its unique stops",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the map names the Gospel it is showing, and one touch on the name clears the filter",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "clearing the filter restores every stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the kind filter narrows the differences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "each of the 9 totals opens its exact formula, its inputs, its assumptions and their sources",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "every input cell under the totals shows the value the build computed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the first tap on a total dismisses its hint",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "every chart bar, card and table figure opens its detail drawer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the walking-pace slider recalculates walking hours, trip hours and all 59 legs at each of its 31 settings, equal to the build",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the boat slider recalculates the crossings, and reset restores the defaults",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the inspector recalculates from its own slider, and Pandas agrees at that pace",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "with both paces changed the engine computes a figure Pandas never saw, says so, and reset returns to the verified one",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "a stop opens its drawer with the text, the place, the road and the sources",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the drawer is a sheet on a phone and a side panel on a wide screen, clear of the title bar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "no horizontal overflow in the stop drawer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "no control lies under another in the stop drawer (16 controls)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "every touch target is at least 44 by 44 px in the stop drawer (16 measured)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "text contrast meets WCAG AA in the stop drawer (4 colour pairs, lowest 5.33:1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the climb from Jericho applies the steep-road factor and the climb allowance, and its formula says so",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "no horizontal overflow in the formula inspector",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "no control lies under another in the formula inspector (13 controls)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "every touch target is at least 44 by 44 px in the formula inspector (13 measured)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "text contrast meets WCAG AA in the formula inspector (5 colour pairs, lowest 5.33:1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "a leg's hours follow the slider, in the inspector and in the stop drawer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "a tap on a pin opens its stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "a tap on the crowded lake zooms in first, and the next tap opens the stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the skip link comes first, shows on focus and lands in the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "Tab moves through the header into the totals with a visible focus ring",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the map answers the arrow keys and Enter, and Escape closes the drawer and hands focus back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "the timeline, the play button and the coverage matrix work from the keyboard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "no horizontal overflow on the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "no control lies under another on the page (251 controls)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "every touch target is at least 44 by 44 px on the page (251 measured)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "text contrast meets WCAG AA on the page (14 colour pairs, lowest 5.33:1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "no broken SVG among 629 elements",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "pins carry the shape of their culture, and boat legs are dashed while roads are solid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "map lettering meets WCAG AA on every ground it sits on",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "each pin colour stands at least 3:1 off the land",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 light",
+   "check": "no console errors, warnings or page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the journey is drawn within five seconds of opening the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the first screen holds the totals, the map and the scrubber",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the four totals read as the build computed them",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the theme follows the system on a first visit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the guided tour opens by itself on a first visit and walks five steps",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "each tour step shows its target with the card clear of it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "finishing the tour closes it, remembers it and leaves three hints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the tour replays from the header, and Skip or Escape closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the theme follows a live change of the system setting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the toggle switches the theme and stores the choice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the stored theme survives a reload and wins over the system setting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the tour stays closed on a later visit and the hints return",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the toggle switches back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the first screen still holds everything with the hints showing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "HyperFormula starts in the page and matches the build on every cell",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the page reports its own audit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "play starts at the first stop, the map follows and the hint goes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the totals count up with the journey",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the route animation holds its frame rate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the speed control cycles 2×, 4×, 1× and pause rests on a whole stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "playback stops itself at the last stop and starts over from the first",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "each phase chip jumps to the first stop of its phase",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "a touch on the timeline moves the journey there",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "map, timeline, totals and stop card agree at each of the 65 stops",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "every feast is marked on the timeline, on the map and in the feast list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the travel chart gives miles and hours by phase",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the cultural footprint matches a recount of the stops",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the four-Gospel matrix, its counts and its unique stops match a recount",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the shared-stops table matches a recount",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "six differences show first and the rest come with one tap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "each Gospel filter dims the right stops, pins, roads and differences, and narrows to its unique stops",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the map names the Gospel it is showing, and one touch on the name clears the filter",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "clearing the filter restores every stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the kind filter narrows the differences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "each of the 9 totals opens its exact formula, its inputs, its assumptions and their sources",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "every input cell under the totals shows the value the build computed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the first tap on a total dismisses its hint",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "every chart bar, card and table figure opens its detail drawer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the walking-pace slider recalculates walking hours, trip hours and all 59 legs at each of its 31 settings, equal to the build",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the boat slider recalculates the crossings, and reset restores the defaults",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the inspector recalculates from its own slider, and Pandas agrees at that pace",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "with both paces changed the engine computes a figure Pandas never saw, says so, and reset returns to the verified one",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "a stop opens its drawer with the text, the place, the road and the sources",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the drawer is a sheet on a phone and a side panel on a wide screen, clear of the title bar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "no horizontal overflow in the stop drawer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "no control lies under another in the stop drawer (16 controls)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "every touch target is at least 44 by 44 px in the stop drawer (16 measured)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "text contrast meets WCAG AA in the stop drawer (4 colour pairs, lowest 6.43:1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the climb from Jericho applies the steep-road factor and the climb allowance, and its formula says so",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "no horizontal overflow in the formula inspector",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "no control lies under another in the formula inspector (13 controls)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "every touch target is at least 44 by 44 px in the formula inspector (13 measured)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "text contrast meets WCAG AA in the formula inspector (5 colour pairs, lowest 6.43:1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "a leg's hours follow the slider, in the inspector and in the stop drawer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "a tap on a pin opens its stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "a tap on the crowded lake zooms in first, and the next tap opens the stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the skip link comes first, shows on focus and lands in the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "Tab moves through the header into the totals with a visible focus ring",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the map answers the arrow keys and Enter, and Escape closes the drawer and hands focus back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "the timeline, the play button and the coverage matrix work from the keyboard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "no horizontal overflow on the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "no control lies under another on the page (251 controls)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "every touch target is at least 44 by 44 px on the page (251 measured)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "text contrast meets WCAG AA on the page (14 colour pairs, lowest 6.43:1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "no broken SVG among 629 elements",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "pins carry the shape of their culture, and boat legs are dashed while roads are solid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "map lettering meets WCAG AA on every ground it sits on",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "each pin colour stands at least 3:1 off the land",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 dark",
+   "check": "no console errors, warnings or page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 map",
+   "check": "with reduced motion there is no opening sweep, play steps from stop to stop, and the camera cuts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 map",
+   "check": "a map squeezed to two pixels wide keeps a positive scale and the page keeps answering",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 map",
+   "check": "all view: no name overlaps another name, a pin or a control (27 names, 17 pins)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 map",
+   "check": "all view: no pin sits under a map control",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 map",
+   "check": "galilee view: no name overlaps another name, a pin or a control (13 names, 10 pins)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 map",
+   "check": "galilee view: no pin sits under a map control",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 map",
+   "check": "Galilee view: the ten lake stops stand apart and the six lake towns are named",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 map",
+   "check": "jerusalem view: no name overlaps another name, a pin or a control (9 names, 8 pins)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 map",
+   "check": "jerusalem view: no pin sits under a map control",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 map",
+   "check": "following the journey: at each of the 65 stops the pin is in frame, named and clear of the controls, and no name overlaps",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "390x844 map",
+   "check": "no console errors, warnings or page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the journey is drawn within five seconds of opening the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the first screen holds the totals, the map and the scrubber",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the four totals read as the build computed them",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the theme follows the system on a first visit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the guided tour opens by itself on a first visit and walks five steps",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "each tour step shows its target with the card clear of it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "finishing the tour closes it, remembers it and leaves three hints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the tour replays from the header, and Skip or Escape closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the theme follows a live change of the system setting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the toggle switches the theme and stores the choice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the stored theme survives a reload and wins over the system setting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the tour stays closed on a later visit and the hints return",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the toggle switches back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the first screen still holds everything with the hints showing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "HyperFormula starts in the page and matches the build on every cell",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the page reports its own audit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "play starts at the first stop, the map follows and the hint goes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the totals count up with the journey",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the route animation holds its frame rate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the speed control cycles 2×, 4×, 1× and pause rests on a whole stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "playback stops itself at the last stop and starts over from the first",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "each phase chip jumps to the first stop of its phase",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "a touch on the timeline moves the journey there",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "map, timeline, totals and stop card agree at each of the 65 stops",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "every feast is marked on the timeline, on the map and in the feast list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the travel chart gives miles and hours by phase",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the cultural footprint matches a recount of the stops",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the four-Gospel matrix, its counts and its unique stops match a recount",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the shared-stops table matches a recount",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "six differences show first and the rest come with one tap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "each Gospel filter dims the right stops, pins, roads and differences, and narrows to its unique stops",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the map names the Gospel it is showing, and one touch on the name clears the filter",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "clearing the filter restores every stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the kind filter narrows the differences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "each of the 9 totals opens its exact formula, its inputs, its assumptions and their sources",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "every input cell under the totals shows the value the build computed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the first tap on a total dismisses its hint",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "every chart bar, card and table figure opens its detail drawer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the walking-pace slider recalculates walking hours, trip hours and all 59 legs at each of its 31 settings, equal to the build",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the boat slider recalculates the crossings, and reset restores the defaults",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the inspector recalculates from its own slider, and Pandas agrees at that pace",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "with both paces changed the engine computes a figure Pandas never saw, says so, and reset returns to the verified one",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "a stop opens its drawer with the text, the place, the road and the sources",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the drawer is a sheet on a phone and a side panel on a wide screen, clear of the title bar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "no horizontal overflow in the stop drawer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "no control lies under another in the stop drawer (15 controls)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "text contrast meets WCAG AA in the stop drawer (4 colour pairs, lowest 5.33:1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the climb from Jericho applies the steep-road factor and the climb allowance, and its formula says so",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "no horizontal overflow in the formula inspector",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "no control lies under another in the formula inspector (13 controls)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "text contrast meets WCAG AA in the formula inspector (6 colour pairs, lowest 4.93:1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "a leg's hours follow the slider, in the inspector and in the stop drawer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "a tap on a pin opens its stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "a tap on the crowded lake zooms in first, and the next tap opens the stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the skip link comes first, shows on focus and lands in the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "Tab moves through the header into the totals with a visible focus ring",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "each section link in the header lands on its section, clear of the header",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "every phase chip shows at once on a wide screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the map answers the arrow keys and Enter, and Escape closes the drawer and hands focus back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "the timeline, the play button and the coverage matrix work from the keyboard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "no horizontal overflow on the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "no control lies under another on the page (255 controls)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "text contrast meets WCAG AA on the page (15 colour pairs, lowest 5.33:1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "no broken SVG among 627 elements",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "pins carry the shape of their culture, and boat legs are dashed while roads are solid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "map lettering meets WCAG AA on every ground it sits on",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "each pin colour stands at least 3:1 off the land",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 light",
+   "check": "no console errors, warnings or page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the journey is drawn within five seconds of opening the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the first screen holds the totals, the map and the scrubber",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the four totals read as the build computed them",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the theme follows the system on a first visit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the guided tour opens by itself on a first visit and walks five steps",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "each tour step shows its target with the card clear of it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "finishing the tour closes it, remembers it and leaves three hints",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the tour replays from the header, and Skip or Escape closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the theme follows a live change of the system setting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the toggle switches the theme and stores the choice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the stored theme survives a reload and wins over the system setting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the tour stays closed on a later visit and the hints return",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the toggle switches back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the first screen still holds everything with the hints showing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "HyperFormula starts in the page and matches the build on every cell",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the page reports its own audit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "play starts at the first stop, the map follows and the hint goes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the totals count up with the journey",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the route animation holds its frame rate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the speed control cycles 2×, 4×, 1× and pause rests on a whole stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "playback stops itself at the last stop and starts over from the first",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "each phase chip jumps to the first stop of its phase",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "a touch on the timeline moves the journey there",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "map, timeline, totals and stop card agree at each of the 65 stops",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "every feast is marked on the timeline, on the map and in the feast list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the travel chart gives miles and hours by phase",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the cultural footprint matches a recount of the stops",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the four-Gospel matrix, its counts and its unique stops match a recount",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the shared-stops table matches a recount",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "six differences show first and the rest come with one tap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "each Gospel filter dims the right stops, pins, roads and differences, and narrows to its unique stops",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the map names the Gospel it is showing, and one touch on the name clears the filter",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "clearing the filter restores every stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the kind filter narrows the differences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "each of the 9 totals opens its exact formula, its inputs, its assumptions and their sources",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "every input cell under the totals shows the value the build computed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the first tap on a total dismisses its hint",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "every chart bar, card and table figure opens its detail drawer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the walking-pace slider recalculates walking hours, trip hours and all 59 legs at each of its 31 settings, equal to the build",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the boat slider recalculates the crossings, and reset restores the defaults",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the inspector recalculates from its own slider, and Pandas agrees at that pace",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "with both paces changed the engine computes a figure Pandas never saw, says so, and reset returns to the verified one",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "a stop opens its drawer with the text, the place, the road and the sources",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the drawer is a sheet on a phone and a side panel on a wide screen, clear of the title bar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "no horizontal overflow in the stop drawer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "no control lies under another in the stop drawer (15 controls)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "text contrast meets WCAG AA in the stop drawer (4 colour pairs, lowest 6.43:1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the climb from Jericho applies the steep-road factor and the climb allowance, and its formula says so",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "no horizontal overflow in the formula inspector",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "no control lies under another in the formula inspector (13 controls)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "text contrast meets WCAG AA in the formula inspector (6 colour pairs, lowest 5.96:1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "a leg's hours follow the slider, in the inspector and in the stop drawer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "a tap on a pin opens its stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "a tap on the crowded lake zooms in first, and the next tap opens the stop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the skip link comes first, shows on focus and lands in the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "Tab moves through the header into the totals with a visible focus ring",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "each section link in the header lands on its section, clear of the header",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "every phase chip shows at once on a wide screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the map answers the arrow keys and Enter, and Escape closes the drawer and hands focus back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "the timeline, the play button and the coverage matrix work from the keyboard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "no horizontal overflow on the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "no control lies under another on the page (255 controls)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "text contrast meets WCAG AA on the page (15 colour pairs, lowest 6.43:1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "no broken SVG among 627 elements",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "pins carry the shape of their culture, and boat legs are dashed while roads are solid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "map lettering meets WCAG AA on every ground it sits on",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "each pin colour stands at least 3:1 off the land",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 dark",
+   "check": "no console errors, warnings or page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 map",
+   "check": "with reduced motion there is no opening sweep, play steps from stop to stop, and the camera cuts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 map",
+   "check": "a map squeezed to two pixels wide keeps a positive scale and the page keeps answering",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 map",
+   "check": "all view: no name overlaps another name, a pin or a control (29 names, 19 pins)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 map",
+   "check": "all view: no pin sits under a map control",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 map",
+   "check": "galilee view: no name overlaps another name, a pin or a control (12 names, 10 pins)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 map",
+   "check": "galilee view: no pin sits under a map control",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 map",
+   "check": "Galilee view: the ten lake stops stand apart and the six lake towns are named",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 map",
+   "check": "jerusalem view: no name overlaps another name, a pin or a control (9 names, 8 pins)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 map",
+   "check": "jerusalem view: no pin sits under a map control",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 map",
+   "check": "following the journey: at each of the 65 stops the pin is in frame, named and clear of the controls, and no name overlaps",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "1440x900 map",
+   "check": "no console errors, warnings or page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "deep",
+   "check": "each of the 40 places stands on land, out of the water, where its coordinates put it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "deep",
+   "check": "every boat crossing stays on the lake from landing to landing, with under a mile of shore at either end, and no road crosses open water",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "deep",
+   "check": "all 3,906 slider points replay in the page equal to the build",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "deep",
+   "check": "all 59 legs name their mode, show their own formula and rest on the speed and road class of their own kind",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "deep",
+   "check": "uphill legs take longer than the same miles on the flat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "deep",
+   "check": "leg 45, up from Jericho: 16.3 mi and 3,020 ft of climb take 7.44 h, against 5.93 h on the flat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "deep",
+   "check": "the ascent from Jericho is in the model",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "deep",
+   "check": "all 65 stop drawers show the passages and sources of the dataset, reference for reference",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "deep",
+   "check": "every feast opens with its passages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "deep",
+   "check": "every difference opens with its passages, a reading that fits the accounts together, other readings and sources",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "deep",
+   "check": "every culture opens the list of its stops",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "deep",
+   "check": "every assumption opens with its basis and its sources",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "deep",
+   "check": "no console errors, warnings or page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "slow phone",
+   "check": "at a 4x CPU slowdown the page paints within two seconds and the journey is drawn within five",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "copy",
+   "check": "every string the page shows, every line of its source and every string in the dataset keeps the house voice (385 rendered blocks)",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

@@ -1,0 +1,261 @@
+{
+  "summary": {
+    "passed": true,
+    "assertions": 19,
+    "failed": 0,
+    "statement": "0 schema errors, 0 broken references, exact parity between Pandas and HyperFormula"
+  },
+  "schema": {
+    "errors": [],
+    "records": {
+      "phases": 6,
+      "places": 40,
+      "stops": 65,
+      "legs": 59,
+      "festivals": 6,
+      "differences": 17,
+      "assumptions": 10,
+      "citations": 71,
+      "calibration": 5,
+      "method": 7
+    },
+    "segments": 130
+  },
+  "references": {
+    "checked": 1249,
+    "broken": []
+  },
+  "scripture": {
+    "references_checked": 939,
+    "note": "Each is parsed and checked against the chapter and verse counts of its book."
+  },
+  "parity": {
+    "cells_compared": 2785,
+    "mismatches": [],
+    "sweep_points_compared": 3906,
+    "sweep_mismatches": [],
+    "rule": "Exact equality of IEEE-754 doubles. No tolerance."
+  },
+  "calibration": [
+    {
+      "id": "cal_jericho",
+      "label": "Jerusalem to Jericho",
+      "stadia": 150,
+      "attested_miles": 17.25,
+      "model_miles": 17.43,
+      "diff_pct": 1.0,
+      "enforced": true,
+      "tolerance_pct": 10
+    },
+    {
+      "id": "cal_jordan",
+      "label": "Jericho to the Jordan",
+      "stadia": 60,
+      "attested_miles": 6.9,
+      "model_miles": 7.24,
+      "diff_pct": 4.9,
+      "enforced": true,
+      "tolerance_pct": 10
+    },
+    {
+      "id": "cal_bethany",
+      "label": "Jerusalem to Bethany",
+      "stadia": 15,
+      "attested_miles": 1.73,
+      "model_miles": 1.69,
+      "diff_pct": -2.3,
+      "enforced": true,
+      "tolerance_pct": 10
+    },
+    {
+      "id": "cal_olivet",
+      "label": "Jerusalem to the Mount of Olives",
+      "stadia": 6,
+      "attested_miles": 0.69,
+      "model_miles": 0.73,
+      "diff_pct": 5.8,
+      "enforced": true,
+      "tolerance_pct": 10
+    },
+    {
+      "id": "cal_emmaus",
+      "label": "Jerusalem to Emmaus",
+      "stadia": 60,
+      "attested_miles": 6.9,
+      "model_miles": 5.44,
+      "diff_pct": -21.2,
+      "enforced": false,
+      "tolerance_pct": 10
+    }
+  ],
+  "voice": [],
+  "orphan_citations": [],
+  "assertions": [
+    {
+      "id": "schema",
+      "description": "Pydantic validation errors",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "references",
+      "description": "Broken references between records",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "parity_cells",
+      "description": "Formula cells where Pandas and HyperFormula differ",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "parity_sweeps",
+      "description": "Sensitivity points where Pandas and HyperFormula differ",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "calibration",
+      "description": "Ancient distances outside tolerance",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "total_miles",
+      "description": "Walking miles plus boat miles equals total miles",
+      "expected": 1376.8,
+      "actual": 1376.8,
+      "passed": true
+    },
+    {
+      "id": "cumulative_miles",
+      "description": "The last running total equals total miles",
+      "expected": 1376.8,
+      "actual": 1376.8,
+      "passed": true
+    },
+    {
+      "id": "cumulative_hours",
+      "description": "The last running total equals total hours",
+      "expected": 519.16,
+      "actual": 519.16,
+      "passed": true
+    },
+    {
+      "id": "phase_miles",
+      "description": "Phase miles add up to total miles",
+      "expected": 1376.8,
+      "actual": 1376.8,
+      "passed": true
+    },
+    {
+      "id": "phase_hours",
+      "description": "Phase hours add up to total hours",
+      "expected": 519.16,
+      "actual": 519.16,
+      "passed": true
+    },
+    {
+      "id": "phase_stops",
+      "description": "Phase stops add up to all stops",
+      "expected": 65,
+      "actual": 65,
+      "passed": true
+    },
+    {
+      "id": "legs",
+      "description": "One leg for every stop reached on foot or by boat",
+      "expected": 59,
+      "actual": 59,
+      "passed": true
+    },
+    {
+      "id": "modes",
+      "description": "Walking legs plus boat legs equals all legs",
+      "expected": 59,
+      "actual": 59,
+      "passed": true
+    },
+    {
+      "id": "grade",
+      "description": "Uphill walking legs whose hours exceed the flat-ground figure",
+      "expected": 33,
+      "actual": 33,
+      "passed": true
+    },
+    {
+      "id": "coverage",
+      "description": "Stops recorded by no Gospel",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "culture",
+      "description": "Culture counts add up to all stops",
+      "expected": 65,
+      "actual": 65,
+      "passed": true
+    },
+    {
+      "id": "festival_trips",
+      "description": "Festival trips counted two ways",
+      "expected": 5,
+      "actual": 5,
+      "passed": true
+    },
+    {
+      "id": "citations",
+      "description": "Citations that nothing cites",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "voice",
+      "description": "Prose that breaks the voice rules",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    }
+  ],
+  "totals": {
+    "walk_miles": 1334.5,
+    "boat_miles": 42.3,
+    "total_miles": 1376.8,
+    "walk_hours": 507.89,
+    "boat_hours": 11.27,
+    "total_hours": 519.16,
+    "travel_days": 64.9,
+    "festival_trips": 5,
+    "stops": 65,
+    "legs": 59
+  },
+  "inputs": {
+    "source_sha256": "fe03ed5a28379de044711bcd9f03760c24af2aa5f66b043bc3002b005ea5188c",
+    "files": [
+      "build_data.py",
+      "schema.py",
+      "source/__init__.py",
+      "source/notes.py",
+      "source/places.py",
+      "source/stops.py",
+      "verify_hf.mjs",
+      "voice.py"
+    ]
+  },
+  "engines": {
+    "python": "3.13.12",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "pydantic": "2.14.4",
+    "hyperformula": "3.5.0",
+    "node": "v22.20.0"
+  }
+}

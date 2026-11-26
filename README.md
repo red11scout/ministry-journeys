@@ -1,0 +1,131 @@
+# The Ministry Journeys of Jesus
+
+An interactive map of where Jesus went, in order, across Matthew, Mark, Luke and John. It runs from one HTML file. Pandas computes every mile and hour on the page, HyperFormula computes them again, and the build stops unless the two agree exactly.
+
+Live: https://ministry-journeys.vercel.app
+
+## What is here
+
+| File | What it is |
+|---|---|
+| `index.html` | The app. The data, the fonts and the formula engine travel inside it, so it works offline. |
+| `ministry_data.json` | The verified dataset: 65 stops, 59 legs, 40 places, 6 feasts, 17 Gospel differences, 71 cited works. |
+| `verification_report.json` | The build's own audit: 19 assertions, the parity counts and the engine versions. |
+| `schema.py` | Strict Pydantic v2 models. A verse that does not exist cannot enter the dataset. |
+| `build_data.py` | The pipeline. Pandas computes, HyperFormula recomputes, the build compares. |
+| `source/` | The journey as written: places, stops, notes and citations. Edit the content here. |
+| `src/` | The page's HTML, CSS and JavaScript before they are joined. |
+| `build_html.py` | Joins `src/`, the data, the fonts and the engine into `index.html`. |
+| `verify_hf.mjs` | Runs the workbook in HyperFormula under Node during the build. |
+| `voice.py` | The copy rules as a lint. The build and the QA gate both run it. |
+| `qa_check.py` | The headless QA gate: 311 checks in Chrome at 390x844 and 1440x900, light and dark. |
+| `publish_db.py` | Loads the dataset into Neon Postgres and adds the totals up again in SQL. |
+| `audit_ai.py` | An optional second read of the dataset by Claude. It advises and changes nothing. |
+| `REPORT.md` | The Phase 2 sign-off: every defect caught and fixed, and the final gate numbers. |
+| `DESIGN.md` | The design tokens and rules the page follows. |
+
+## Run it
+
+You need uv, pnpm, Node 22 and Google Chrome.
+
+```bash
+pnpm install
+```
+
+```bash
+uv sync
+```
+
+```bash
+pnpm all
+```
+
+`pnpm all` builds the data, builds the page and runs the gate. Each step also runs alone:
+
+| Command | What it does |
+|---|---|
+| `pnpm data` | Validates `source/`, computes the figures, checks parity, writes the two JSON files. |
+| `pnpm html` | Writes `index.html`. |
+| `pnpm qa` | Runs the gate and writes `qa/qa_report.json`. |
+| `pnpm db` | Publishes the dataset to Neon. |
+| `pnpm review` | Runs the Claude review. |
+
+## The figures
+
+| Figure | Value |
+|---|---|
+| Miles walked | 1,334.5 |
+| Miles sailed | 42.3 |
+| Hours in motion | 519.16 |
+| Feet climbed | 45,220 |
+| Festival trips to Jerusalem | 5 |
+| Stops | 65 |
+
+These totals are a floor. They count the moves the Gospels narrate between named places. Three preaching tours of Galilee and the months in Perea have no itinerary, so he walked more than this.
+
+## How a figure is made
+
+1. Each leg is a chain of waypoints along a known road. The Haversine formula gives the straight-line miles of each link, rounded to a hundredth of a mile.
+2. A winding factor for the kind of road turns straight miles into route miles: 1.10 on the lake, 1.15 in a valley, 1.25 in hill country and 1.30 on a steep road.
+3. Walking hours are route miles divided by 2.75 mph, plus one hour for each 2,000 feet of climb. Descents add nothing. Boat hours are route miles divided by 3.75 mph.
+4. Pandas computes every cell. The build lays the same figures out as a spreadsheet workbook and runs it in HyperFormula. The two must match as IEEE-754 doubles, with no tolerance, across 2,785 cells and 3,906 slider points.
+5. The same workbook ships inside the page. Your browser runs it on load and again each time you move a slider.
+
+Each assumption sits in `source/notes.py` beside its source. The walking pace slider runs from 2.0 to 3.5 mph.
+
+## Checks
+
+The build stops on any of these:
+
+- a Pydantic error or a broken reference between records
+- a Scripture reference outside the chapter and verse counts of its book (939 are checked)
+- a cell where Pandas and HyperFormula differ
+- an ancient distance that the model misses by more than its tolerance
+- a total that does not add up
+- a line of prose that breaks the voice rules
+
+The QA gate drives the built page in headless Chrome. It looks for console errors, page errors, broken SVG, horizontal overflow, touch targets under 44 px and text contrast under WCAG AA. It walks the tour, the Gospel filters and the sliders, and it recomputes every expected value from `ministry_data.json`.
+
+The same gate runs against the live site:
+
+```bash
+QA_URL=https://ministry-journeys.vercel.app/ uv run qa_check.py
+```
+
+## Scripture and sources
+
+Quotations follow the Berean Standard Bible, which is in the public domain. The rest is retold in plain words with chapter and verse. The order of events follows the harmonies of Robertson and of Thomas and Gundry. Where the Gospels differ, the page says so and names the scholars who explain the difference.
+
+## Database
+
+```bash
+pnpm db
+```
+
+This loads the dataset into the `ministry` schema of a Neon Postgres database. Then it adds up the legs in SQL and compares the sums with the build. It reads `DATABASE_URL` from `.env`. The loader uses psycopg and plain SQL because the pipeline is Python.
+
+## The Claude review
+
+```bash
+pnpm review
+```
+
+Claude Opus 5.5 reads the dataset in batches and lists what looks wrong. It writes `qa/ai_audit.json` and changes nothing, and no number comes from it. It reads `ANTHROPIC_API_KEY` from `.env`. To list the batches without calling the API, run `uv run audit_ai.py --dry-run`.
+
+## Deploy
+
+```bash
+vercel deploy --prod
+```
+
+`.vercelignore` uploads three files: `index.html` and the two JSON files. `vercel.json` sets a Content Security Policy under which the page can load nothing from the network.
+
+## Secrets
+
+Keys live in `.env`, which git ignores. `.env.example` lists the names.
+
+## Licenses
+
+- HyperFormula 3.5.0 is GPL-3.0-only and runs here under its `gpl-v3` key. The engine ships inside `index.html`. Read the GPL before you publish the page: you owe readers this source under the same license, or you need a commercial HyperFormula license.
+- Libre Franklin is under the SIL Open Font License 1.1.
+- The Berean Standard Bible is in the public domain.
