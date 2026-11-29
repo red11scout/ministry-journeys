@@ -113,11 +113,167 @@ Checked against five Checklist Design checklists, from the rendered screenshots 
 | Report view | Summary, charts, click-through to the formula, export as two JSON files | Version and source hash but no date, so a rebuild is byte for byte the same. Section links on a desktop only | |
 | Filtering | Every item, with an empty state for the differences. The stop list dims and never empties | | |
 | Slider | Style, steps of 0.05, handle, labels | The pressed state does not show in still screenshots | |
+## Second read, 26 November 2026
+
+`audit_ai.py` did not run. The project still has no `ANTHROPIC_API_KEY`, in `.env` or in the shell, so the script is untested against the API. I ran the second read as subagent workflows in Claude Code: 602 agents in eighteen passes. Fifteen passes ran on 26 November. The last three ran on 29 November: a second audit of this write-up, a check of the fixes it led to, and a sweep for statements the corrections had left stale. The count leaves out one fetch agent that I ran myself to open Luca's study. I wrote the record on 27 November and this section on 29 November. I wrote the record out again on 29 November to add the second audit, the fix check and the sweep, and its `record_written` field reads 29 November. `qa/second_read.json` records every finding, every source check and what was done with each. No figure on the page comes from it.
+
+I committed the fixes to the branch `review/second-read-fixes` on 29 November. Nothing is pushed. The live site and the Neon database still hold the build of 25 November.
+
+### What ran
+
+| Passes | Agents | What it did |
+|---|---|---|
+| Second read | 138 | Read the dataset in 49 units against the Bible text. One checker tested every finding, and a second checker tested the 109 that the first one confirmed. |
+| Source checks, four rounds | 150 | Sent two readers to the source for each of 75 checks of claims about scholars, ancient writers and cited works. Round 3 batched several citations into each check, and one claim, on Lane, was checked twice. Round 4 took 18 of the checks and graded 74 statements in them one by one. |
+| Leg audit | 30 | Had two readers classify all 59 leg labels. A third reader read 33 of them, including the one leg where the first two disagreed. |
+| Edit checks, eight rounds | 253 | Had two auditors read each field I changed, round by round. A third tested each problem they raised. Three last fixes were read by me only, and so were four that came later. Each of six sources I had read myself was re-read by two more readers: five passages of Calvin and Augustine, and one modern study. |
+| Write-up audit, two rounds and a fix check | 15 | Round 1 had three auditors read the first version of this section and the README against the record, for the numbers, the content and what was left unsaid. A fourth tested each problem they raised. Round 2 had four auditors read the rewritten section and the README for the same three things and for style. One checker for each auditor tested the problems that auditor raised. The fix check had two readers test the changes I made after round 2, and a third tested each problem they raised. |
+| Stale-statement sweep | 16 | Had eleven readers look for text that the corrections had left stale. Six searched the rest of the page text and the docs for claims that the changes had dropped. Five read the page chrome, the build scripts, the two check scripts, the docs and my last edits to this write-up. Five of the eleven raised problems, and a checker for each of those five tested them. |
+
+The second read checked the dataset against the Berean Standard Bible. A few source-check readers also opened other translations on the pages they were reading, and the MacArthur check read his notes in an online ESV edition. The record lists those pages under `limits`. I know of no wording from those pages in the dataset. No check compared the dataset with those translations.
+
+### What the second read found
+
+The readers raised 585 findings. A first check refuted 218 and left 258 as judgment calls, and no second checker looked at those. A second check tested the 109 that the first one confirmed and rejected 3. That left 106 confirmed. I applied 96 of those, fixed 5 another way and left 5. Two of the five findings I left said Hoehner takes the feast of John 5:1 as a Passover. The checks that confirmed them rested on memory of his book or on reports they did not name. The source check found two reports of the book, Constable's notes and Dulle's summary, that say he takes the feast as Tabernacles. No reader saw the book. The page had said he argues for the Feast of Booths. It says now that he prefers it. The other three are choices for you, each with its reason in the record.
+
+Four findings were graded error, and both checks confirmed all four. Three of them were fixed. They cover two errors of fact, because the Sidon mistake was raised twice. The fourth is one of the two on Hoehner above, and I left it alone. The two fixes:
+
+1. Stop 29 said only Mark names Sidon. Matthew names the district of Tyre and Sidon (Matthew 15:21). The note now says only Mark has him go through Sidon (Mark 7:31).
+2. Leg 38, from Bethany to Jerusalem, was labeled as a move the text gives. No verse narrates it. It is labeled Inferred now.
+
+Others said more than the passage says. Examples:
+
+- Stop 35 said Peter found the coin in the fish's mouth. Matthew 17:24-27 records the instruction and the promise and stops there. The summary does the same now.
+- Stop 56 joined the oath question in Matthew to the answer in Mark. It now gives Matthew's answer, 'You have said it yourself' (Matthew 26:64).
+- Thirteen "why" lines gave reasons or details that the cited passages do not give. The lines of stops 1, 4, 6 and 44 gave motives or scene details that no cited passage gives. The lines of stops 10, 25 and 64 mixed a reason the text gives with detail it does not: 'openly' at stop 10, the Antipas motive at stop 25 and the move back to Jerusalem at stop 64. The other six, at stops 7, 20, 40, 42, 48 and 62, added a reason or a detail the passage lacks, such as the pilgrims at stop 7 and the council at stop 40. Each now says what the text says. Four other "why" lines, at stops 12, 28, 29 and 53, changed in later rounds.
+- The Perea road note cited Josephus for the Baptist's arrest over the marriage. That reason is the Gospels' (Mark 6:17-18). Josephus says Antipas feared John's influence over the crowds. The note gives both now. Two findings raised this. Both checks confirmed the one on the citation, and I applied it. The one on the place note was a judgment call.
+- The note for Bethany beyond the Jordan read as if the Madaba map backed the east bank. Readers found in a transcription of the map's labels and in secondary reports that the map marks Bethabara on the west bank, and the note says so. No reader saw the commentary of Piccirillo and Alliata on the map.
+- The Chorazin note cited a volume that has no chapter on Chorazin. It cites the excavation report for the synagogue now.
+
+The 258 judgment calls are findings a checker neither confirmed nor refuted. Of these, 67 are graded doubtful and 191 minor. I did not apply them as findings. Some of the fields changed for other reasons. The Perea road note is one, and it changed through the confirmed finding that raised the same problem. Each judgment call is in the record with the checker's reason. Four of the 258 are about single words where the retelling follows other translations and the Berean Standard Bible has a different word: 'a pound of pure nard' at stop 46, 'destroy him' at stop 49, 'the palace of Caiaphas' at stop 53 and 'the Helper' at stop 54. None is inside quotation marks. For each word the reader or the checker names the English Standard Version among the translations that use it, beside the King James Version or the NASB. Phase 2 moved all 32 quotations off the English Standard Version, because its publisher bars AI use. The summary of stop 16 also says 'destroy him' where the Berean Standard Bible has 'kill' (Mark 3:6). No finding raised that one, and I found it while checking this paragraph. These words are yours to settle.
+
+### Sources
+
+Phase 2 said all 71 citations matched what I knew of them, and that attributions other than Robertson's were checked from memory. The source checks replaced memory with reading wherever the readers could reach the source. For some works they confirmed only the catalog record, and for others only a report of what the author says, and the counts below include those.
+
+The first three rounds of source checks ran 57 checks. The first reader of each found the page's wording fully supported in 21, partly supported in 31 and out of reach in 5. The other reader of each then confirmed 44 of those 57 results, overturned 4 and could not reach the source for 9.
+
+The fourth source check ran after you told me to spend the credits. It took the works that earlier readers had not read on the point cited. Two readers graded 74 statements in 18 checks and said where they read each one: in the work itself, in a report of it, or in another source. Both readers called 42 statements right and 25 partly right. They split on 3, and one or both could not check the other 4. Both readers read 15 of the 74 statements in the work itself, and at least one of the two did for 20. For the other 54, neither read the work itself. Those stand on reports of the work or on other sources, except one that neither reader could check. That round read Blomberg's second edition, Roll's article on the Roman roads, Edersheim, Poythress's book and Moritz's paper directly, and dated the BibleProject videos to 2016 from their upload dates.
+
+The page now credits scholars by one rule. A claim a reader found in the source itself is stated plainly. A claim confirmed only through a named secondary report keeps the scholar's name, and the record lists the report. Where no reader could confirm a claim, the name usually came out, and the sentence became the map's own statement, was credited to a source that was read, or was dropped. Wenham and the works listed under "What stayed unverified" stay named on points no reader confirmed in the work itself.
+
+What that changed:
+
+1. The notes named Carson 11 times and name him 4 times now, each on the strength of a report the record names. Phase 2 credited the Saturday supper at Bethany to him. No reader could confirm that, so the note gives John's own sequence and says the map sets the supper before the entry.
+2. Two citations came out. No reader could open the harmony of Thomas and Gundry, and four readers in two rounds could not open Lane's commentary on Mark. No note leans on either now.
+3. Ten citations went in: Josephus, Antiquities 18.252 and The Jewish War 2.301 and 3.48; Philo, On the Embassy to Gaius 299-305; Epiphanius, On Weights and Measures 14; Peter the Deacon's guide to the holy places; Yeivin's excavation report for the synagogue at Chorazin; Nun's booklet on the lake's fishermen; Wilkinson's translation of Egeria; and Luca's study of Tabgha. The dataset has 79 citations.
+4. Twenty-four citations say more exactly what they are cited for, and ten have a new or corrected locator. Loffreda's guide to Capernaum is dated 1985 now. The two BibleProject videos are credited to BibleProject, because its pages name no speaker.
+5. The fourth source check changed 37 fields and added 4 citations. Among them: the fig tree note said Blomberg allows the tree to have withered at once, and he says Mark allows it to have begun dying at once. Roll's article shows no milestones on the road from Jerusalem to Jericho, so his line no longer claims them. The Jericho note lost a customs house that no reader could find. The praetorium note had Philo and Josephus say the governors stayed at Herod's palace. It now gives what each text says, after I read both. The breakfast by the lake was placed at the springs of Tabgha, which belong to the feeding of the crowd. It is placed at the rock by the shore now.
+6. I read six sources directly. Five are passages: Calvin's harmony on Mark 15:25, Matthew 20:29 and Matthew 8:5, and Augustine's harmony at 2.19.43-47 and 2.24.56. The sixth is M. Luca's study of Tabgha (2024), which I read in full when the seventh edit check found no listed source for the rock called the Table of Christ. Two independent readers then re-read each. Eight of the twelve readings confirmed my statement outright. Four answered 'partly'. The Calvin reader called my statement a faithful but compressed summary. The Augustine reader said it left out that Augustine is tentative and does not choose between two readings, and that the page's phrase 'to the disciples' drops a hedge. That phrase is still on the page. Both readers of Luca's study confirmed every part of my account of it and then said two sentences on the page go beyond it. The record gives their reports in my English paraphrase, because they quote the study at length in Italian. That is the next item.
+7. The Tabgha note and stop 62 say tradition marks the breakfast at the rock called the Table of Christ. Luca's study calls the rock the mensa and ties it to the appearance of the risen Jesus and to the charge to Peter (John 21:15-19). It does not use the English name, and it does not mention the breakfast of John 21:1-14. The name and the tie to the breakfast rest on Wikipedia's page for the Church of the Primacy of Saint Peter, which two readers of the fourth source check read. I left the sentences as they are. The two auditors of the eighth edit check and its checker also read the study. They let the sentences stand. If you want the page to say only what the study says, the sentence becomes "Tradition marks the place at the rock by the shore where the church of the Primacy stands."
+8. After the fourth source check I also read these pages myself: the Hebrew University page that prints Peter the Deacon's passage, three passages of Josephus, Philo's Embassy 299-305, a blog that quotes Nun's booklet, and Joshua 18. The later edit checks tested the fields that rest on them. No independent reader re-read those pages. The page range 196-200 for Peter the Deacon comes from Luca's study, whose bibliography dates Wilkinson's book 1973. The Hebrew University page cites p. 196, note 3, of the 1981 edition. No reader saw either edition, and the page's two citations give 1981.
+
+### Leg labels
+
+I reworded the three captions, because the old ones defined the labels in ways that did not match how the labels were applied. That was my choice. The other course was to keep the old captions and relabel the legs to fit them.
+
+| Label | Caption now |
+|---|---|
+| Text | A Gospel narrates this move. |
+| Inferred | No Gospel narrates this move. The stops on each side imply it. |
+| Stand-in | A Gospel narrates this move but names no town, only a district or an unnamed village. The pin stands in for it. |
+
+Seven legs changed label. Legs 26 and 38 went from Text to Inferred after the second read. The leg audit moved legs 3 and 19 to Text and legs 7, 29 and 37 to Stand-in. The count is 47 Text, 7 Stand-in and 5 Inferred. A method note now says the totals count the moves the Gospels narrate or imply, says that a district named by its town, such as the region of Tyre, counts as naming the town, and names the two walks after the resurrection that are counted, to Emmaus and out to the Mount of Olives.
+
+A label changes no figure. Every leg's miles and hours, the phase tables and the totals are identical to the build of 25 November.
+
+### Edit checks
+
+Each round checked only the fields changed since the round before. The rounds read fields of the dataset. They did not read the changes to code: the lint rule in `voice.py`, the entry for Joshua 18 in the verse table of `schema.py` and the three captions in `src/app.js`. Only the build checks and the gate ran on those. The sweep's readers later read those files for stale statements. They did not test the lint rule or the verse count.
+
+| Round | Problems raised | Upheld | Judgment calls | Refuted |
+|---|---|---|---|---|
+| 1 | 102 | 58 | 27 | 17 |
+| 2 | 100 | 58 | 22 | 20 |
+| 3 | 49 | 22 | 13 | 14 |
+| 4 | 16 | 7 | 6 | 3 |
+| 5 | 4 | 2 | 1 | 1 |
+| 6 | 60 | 19 | 23 | 18 |
+| 7 | 25 | 0 | 10 | 15 |
+| 8 | 9 | 5 | 1 | 3 |
+
+Rounds 6 to 8 followed the fourth source check. Round 6 read the 37 changed fields and 4 new citations and led to 22 more changed fields and 1 more citation. Round 7 upheld nothing and led to 5 changed fields and the citation for Luca's study. Round 8 upheld five wording problems, all in the line I had written for that study, and offered one verb for the praetorium note. I took the checker's own words for the study line and for the verb. The last two rounds had upheld nothing outside that one new line, so I stopped there. Only I read those two changes, and no further check of the data ran. A third change was also read by me only. After the fifth edit check I reworded one clause of the note for Bethany beyond the Jordan, and no later check read that field. A fourth came on 29 November. The check of this write-up's fixes found that the line under the walking total still said only the moves the Gospels narrate are counted, while the method note says 'narrate or imply'. I added 'or imply' to that line in `build_data.py`, rebuilt and ran the gate again. Only I read that change. The sweep led to three more, and its section below gives them.
+
+Of the 103 judgment calls in the edit checks, I adopted or changed 32, left 34 as they were, and answered 12 by a change elsewhere, such as a new citation. Later changes to the field overtook the other 25. The grouping is mine, from what the record says was done with each.
+
+Three of the problems were of my own making. I caught the first, and checks caught the other two. First, my brief for the second round left out three of the leg audit's six rulings, so that round asked for legs 20, 27 and 30 to become stand-ins. The labels stayed on the leg audit's fourth ruling, which counts a named district as naming the place. The method note states that ruling only for a district named by its town. Legs 20 and 30 name a district by its people or by a name otherwise unknown, so those two labels are your call. The third round was given the six rulings word for word. Second, I added a sentence to Robertson's citation line saying the notes name him wherever they report one of his placements. The third round showed that false for stops 15 and 43, and the sentence came out.
+
+The third came later. After reading two passages of Josephus I wrote that the road north ran 'on the Galilee side' of Lake Semechonitis. The sixth round showed that neither passage draws that line, and the phrase came out of both notes.
+
+In all, 228 fields changed in 155 records. That counts the line under the walking total and the line for stop 16 that the sweep changed. The sweep's other two fields had already changed in the second read. Ten citations were added and two removed.
+
+### The audit of this write-up
+
+Three auditors read the first version of this section and the README against the record. That version came before the fourth source check, the sixth to eighth edit checks and my reading of Luca's study. They raised 48 problems. The checker upheld 41, called 5 judgment calls and refuted 2. None was an error in the data. The upheld ones included sentences here that said more than the record: that two checkers tested every finding, that every reader used the Berean Standard Bible, that the fixes were on the branch when they were uncommitted, and that names always came out where no reader confirmed a claim. Others were counts that were wrong or that later rounds changed. I rewrote the section with the checker's wording for each and the counts of the final build.
+
+Four auditors read the rewritten section and the README on 29 November, and a checker for each tested what that auditor raised. They raised 76 problems. The checkers upheld 51, called 21 judgment calls and refuted 4. The 76 fall on 40 lines, because several auditors raised the same sentence. Again none was an error in the data. Among the upheld: I had dated the record two days late, named two fixes that only I read where there were three, written of a third error-grade finding where there were four, said the source check found Hoehner's view when no reader saw his book, misstated which checks had web search, and left three confirmed findings off your list. Two README lines were out of date. One still described the totals in the words that the second read replaced, and one miscounted the files that go to Vercel, an error older than the second read. I applied all 51, merging the checkers' wording where several covered one sentence, and adopted 17 of the 21 judgment calls. Where my text departs from a checker's, the record says how.
+
+Two readers then checked those changes on 29 November. One tested each of the 76 rows against the new text. The other read every changed sentence for new errors. A third agent tested the 11 problems they raised. It upheld 7, called 4 judgment calls and refuted none. The 7 cover five faults. The list of changed files left out the built page, this report and the README. The date I gave for the record no longer matched the record. I had called two README lines older than the second read when only one was. The count of statements read in the work itself passed over one that neither reader could check. One entry in the record described the wrong change. I applied all 7 and adopted the 4 judgment calls, one of them in part. One of the four was about the page itself: the line under the walking total, which the section on the edit checks covers. A reader in the sweep then read the changes I made after this check and raised no problem.
+
+### The sweep for stale statements
+
+The fix check found a line on the page that the corrections had left stale, in a field no edit check had read. I then found a second by chance: `PRODUCT.md` still said 71 citations. So I ran one more pass on 29 November for that kind of fault alone. Six readers took the changes in slices and searched the rest of the page's text and the docs for claims the corrections had dropped. Five more read the page chrome in `src/app.js` and `src/app.html`, the strings in the build scripts, `qa_check.py` and `audit_ai.py`, the docs and config files, and my last edits to this write-up. A checker tested what each reader raised.
+
+The readers raised 11 problems. The checkers upheld 3, called 3 judgment calls and refuted 5. Six readers raised nothing, among them the readers of the page chrome, the docs and my last edits.
+
+Three fields of the dataset changed:
+
+1. The note of leg 16 said tradition since the fourth century points to the slope above the Seven Springs. The place note had replaced that date with Peter the Deacon's guide of 1137, whose link to a pilgrim of the 380s is only probable. The checker upheld the problem. I took 'since the fourth century' out and left the rest, a smaller edit than the checker's text.
+2. The note of leg 20 called Kursi the one place on the east shore with a steep bank near the water. The place note had dropped 'the one spot' during the second read. This was a judgment call, and I adopted it. The note says 'a place' now.
+3. The line for stop 16 read 'Spring, with grain ripe in the fields'. Mark 2:23 says the disciples picked heads of grain, and a confirmed finding had already taken 'ripe' out of the note on how long the ministry lasted. This was a judgment call too, and I adopted it. The line reads 'Spring, with heads of grain in the fields'.
+
+The other two upheld problems were in code and were older than the second read. The prompt in `audit_ai.py` said years run 1 to 4, and five stops carry year 0. A comment in `schema.py` said only the chapters in use are listed, and three listed chapters are cited nowhere. I corrected both lines. I left the third judgment call, a loose docstring in `publish_db.py`.
+
+No auditor read these five changes after I made them. With the four named under the edit checks, that is seven changed fields of the dataset that only I read as they now stand. The sweep did compare the line under the walking total with the method note, and it raised nothing there. The sweep looked for conflicts between texts. It did not test the corrected texts against the Bible or the sources again. The record lists what each reader compared and could not check under `stale_sweep_readers`. One reader wrote a copy of the main branch's dataset to a temporary folder and deleted it, against its brief.
+
+### Gate after the second read
+
+| Check | Result |
+|---|---|
+| Schema | 0 Pydantic errors |
+| References between records | 0 broken of 1,249 |
+| Scripture references | 1,079 checked, 0 out of range |
+| Build assertions | 19 of 19 pass |
+| Pandas against HyperFormula | 2,785 cells and 3,906 slider points, 0 mismatches |
+| QA gate on `index.html` | 311 of 311 checks pass |
+| Totals | Unchanged: 1,334.5 miles walked, 42.3 sailed, 519.16 hours in motion |
+
+The Final gate table above is the build of 25 November. This table is the build after the second read, so the reference counts differ. Scripture references went from 939 to 1,079. References between records stand at 1,249 in both, which is a coincidence: citations were removed and added, and source lists changed.
+
+The gate failed once along the way, at 310 of 311. The copy lint barred the word 'testament', and the title of Nun's booklet ends 'in the New Testament'. The lint in `voice.py` now lets 'New Testament' and 'Old Testament' pass, with a line in its self-check. Every run since has passed. I rebuilt twice on 29 November, after the change to the line under the walking total and after the sweep's fixes, and ran the gate each time. Both runs passed 311 of 311, and every figure in the table above held.
+
+The gate has not run on the live site for this build, and Neon has not been reloaded. The live site and Neon both still hold the earlier build. The version still reads 1.0.0. The source hash in the footer differs, so the two builds can be told apart.
+
+### What stayed unverified
+
+- No reader could open Lane's commentary on Mark, Carson's two commentaries, Morris's commentary on John, Köstenberger's commentary on John or Hoehner's book. Lane's citation is gone. The others are credited with a claim only where a report cites them, and the record lists each report under `kept_on_a_secondary_report`. Carson's commentary on John also stays in the source lists of stops 7 and 37 and of the two Passover feasts, with no claim credited to him.
+- For Hoehner, the date of 3 April AD 33, the three and a half years, his two reckonings of the day and his view of the feast of John 5:1 all rest on reviews and reports. The record lists them.
+- MacArthur's notes were read in the 2010 ESV edition of his study Bible, and the citation says so. No reader had the 1997 edition.
+- For these works the readers confirmed the catalog details and did not read what the work says on the point cited: Beitzel, Rainey and Notley, Murphy-O'Connor, Gibson, Wachsmann, Nun's article and his booklet, Notley on Bethsaida, Reed, Loffreda, McCollough, Tzaferis, Wilkinson and Dorsey. No reader saw the text of Sinnott's article, which the page cites for the haversine formula. The record lists the points under `not_verified`. Wenham's sequence of the resurrection morning is still on the page and rests on two reports that cite his book by page.
+- The Chorazin note cites Yeivin's report for its black basalt, and no reader checked that point or the volume number, IAA Reports 10, which I gave from my own knowledge.
+- Some claims the readers confirmed rest on secondary reports. Examples are the Sinaiticus reading at Luke 24:13, the site of Sennabris, Naismith's walking rule, Capernaum's population and the years of Caiaphas. `kept_on_a_secondary_report` in the record lists 27 of them.
+- Two map points were left where they are. The Jericho pin sits about 1.1 miles due south of the old mound and two thirds of a mile east of Herod's palaces. The note puts Herod's Jericho a mile and a third south-southwest of the mound. The points for Bethel and Ephraim are about 4.9 miles apart, and the note says four miles. Moving a pin changes the modelled distances, so I left both for you.
+- The web search allowance ran out during the third source check. The fourth and fifth edit checks ran without search. A new allowance came with your next instruction, and the fourth source check used about 100 searches. The sixth and seventh edit checks were rationed, and the eighth had none. More searching, or the books in hand, would close several of these.
+- Readers opened pages through a fetch tool that often returns a summary of a long page. Where the record says a source was read, it may have been read in that form.
+- Two sites refused the fetch tool through their robots files, Open Library and bible.helloao.org. I did not work around either. The publisher of Nun's booklet is unconfirmed for that reason.
+- Two readers in the fourth source check each saved a PDF to a temporary folder outside the project, against their brief. The files are not in the project.
 
 ## Not verified, and the calls that are yours
 
-- Citations and scholar attributions other than Robertson were checked from memory and not against the books.
-- `audit_ai.py`, the second read by Claude, has not run. This project has no `ANTHROPIC_API_KEY` yet. Add one to `.env` and run `pnpm review`.
-- HyperFormula is GPL-3.0-only, and the page ships it. Before you share the page widely, either publish this source under the GPL or buy a commercial HyperFormula license.
+- Scholar attributions and citations were checked in the second read against web pages, public-domain texts, reviews and catalog records, as far as the readers could reach them. For many works no reader opened the book. The section above lists what they could not reach.
+- `audit_ai.py` has still not run, because the project has no `ANTHROPIC_API_KEY`. The second read ran as subagent workflows instead. To test the script, add a key to `.env` and run `pnpm review`. One sentence of its prompt changed after the sweep, and that is untested too.
+- The second-read fixes are committed on the branch `review/second-read-fixes`. They are not pushed and not deployed. Besides the dataset and its sources, the commit holds the built `index.html`, `verification_report.json` and `qa/qa_report.json`, and changes to `schema.py` (Joshua 18 is now in the verse table, and one comment), `voice.py` (the lint change above), `src/app.js` (the three captions), `build_data.py` (the line under the walking total), `PRODUCT.md` (the same sentence, and the count of citations), `audit_ai.py` (one sentence of its prompt), `.gitignore` (it now ignores a folder of browser logs), `.vercelignore` (one comment), `README.md` and `REPORT.md`. `qa/second_read.json` is new. To put all of it on the live site, deploy the page from this branch, run the gate against the live address and run `pnpm db`.
+- Yours to settle from the second read: the 258 judgment calls, the translation words at stops 16, 46, 49, 53 and 54, the three confirmed findings I did not apply (the other views on the order of the temptations, the Text label on leg 10 and the John parallel for the mocking at stop 57), the labels of legs 20 and 30, the reworded captions, the two map points, the two sentences on the Table of Christ, the phrase 'to the disciples' in the note on the Sermon on the Mount and the Sermon on the Plain, and the wording of the three fields the sweep changed.
+- HyperFormula is GPL-3.0-only, and the page ships it. The page is already live. Before you share it further, either publish this source under the GPL or buy a commercial HyperFormula license. That is my reading of the license, and a lawyer should confirm it.
 - The map outlines are drawn by hand and are approximate. The page says so.
-- The model's road to Emmaus is 21.2 percent short of Luke's sixty stadia. That row is shown and is not enforced, because the site is only probable.
+- The model's road to Emmaus is 21.2 percent short of Luke's sixty stadia. That row is shown and is not enforced, because the site is disputed and the page grades it Uncertain.

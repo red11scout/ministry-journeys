@@ -891,7 +891,7 @@ function profile(leg) {
     Math.abs(Y(0) - Y(ys[0])) > 16 && Math.abs(Y(0) - Y(ys[last])) > 16 && s('text', { x: w / 2, y: Y(0) - 4, 'text-anchor': 'middle' }, 'sea level'));
 }
 const fact = (label, value) => h('div', null, h('dt', null, label), h('dd', null, value));
-const BASIS = { Text: 'The text names both ends of this road.', Inferred: 'The text implies this road. The route is inferred.', 'Stand-in': 'The text names a district. A known town stands in for it.' };
+const BASIS = { Text: 'A Gospel narrates this move.', Inferred: 'No Gospel narrates this move. The stops on each side imply it.', 'Stand-in': 'A Gospel narrates this move but names no town, only a district or an unnamed village. The pin stands in for it.' };
 const VIEWS = {
   stop({ i }) {
     const x = stops[i], p = x.place, leg = x.leg, fe = x.festival_id && FE[x.festival_id], L = cols.Legs, G = cols.Segments;

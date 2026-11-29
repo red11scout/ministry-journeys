@@ -32,7 +32,7 @@ SYSTEM = """You are reviewing a dataset for a public teaching page: the ministry
 
 What the dataset assumes, so you can judge it on its own terms:
 - The verse numbering of standard English Bibles and the Protestant canon. Quotations follow the Berean Standard Bible.
-- A conservative evangelical harmony. The feasts in John carry the chronology: Passover (John 2:13), an unnamed feast (5:1), Passover (6:4), Booths (7:2), Dedication (10:22) and the last Passover (11:55). Years run 1 to 4 from the first Passover season. They are positions in the story, not calendar dates.
+- A conservative evangelical harmony. The feasts in John carry the chronology: Passover (John 2:13), an unnamed feast (5:1), Passover (6:4), Booths (7:2), Dedication (10:22) and the last Passover (11:55). Years run 1 to 4 from the first Passover season. Year 0 is the months before it. They are positions in the story, not calendar dates.
 - Where harmonies honestly differ, the dataset picks one order and says so in a note. A choice like that is not an error. A choice that contradicts the passage it cites is an error, and so is a note that hides a real disagreement.
 - Distances and hours are computed elsewhere by formula. They are not yours to check.
 

@@ -28,12 +28,12 @@ VERSES: dict[str, list[int]] = {
     "John": [51, 25, 36, 54, 47, 71, 53, 59, 41, 42, 57, 50, 38, 31, 27, 33, 26, 40, 42, 31, 25],
     "Acts": [26, 47, 26, 37, 42, 15, 60, 40, 43, 48, 30, 25, 52, 28, 41, 40, 34, 28, 41, 38, 40, 30, 35, 27, 27, 32, 44, 31],
 }
-# Chapters cited outside the Gospels and Acts. Only the chapters in use are listed.
+# Chapters cited outside the Gospels and Acts. Add a chapter here before citing it.
 OTHER: dict[str, dict[int, int]] = {
     "Exodus": {12: 51},
     "Leviticus": {23: 44},
     "Deuteronomy": {16: 22},
-    "Joshua": {3: 17},
+    "Joshua": {3: 17, 18: 28},
     "1 Kings": {16: 34, 17: 24},
     "2 Kings": {4: 44, 17: 41},
     "Zechariah": {9: 17, 14: 21},
