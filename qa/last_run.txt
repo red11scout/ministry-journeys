@@ -17,4 +17,4 @@ slow phone
   slow phone               1 passed
   copy                     1 passed
 
-QA PASSED: 311 of 311 checks in 169.2 s on Chrome 158.0.8127.37
+QA PASSED: 311 of 311 checks in 214.6 s on Chrome 158.0.8127.37
