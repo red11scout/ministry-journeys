@@ -10,3 +10,4 @@ build/
 qa/screenshots/
 .DS_Store
 .vercel
+.playwright-mcp/

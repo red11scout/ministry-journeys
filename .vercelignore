@@ -1,4 +1,4 @@
-# The site is three built files. Nothing else is uploaded.
+# The site is three built files. Only they and vercel.json are uploaded.
 /*
 !/index.html
 !/ministry_data.json

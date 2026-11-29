@@ -47,7 +47,7 @@ ENGINE_CITATION = "hyperformula"  # the page cites the engine beside every formu
 KPIS = [  # id, label, unit, decimals, every assumption it rests on (the page derives the same list), one plain line
     ("walk_miles", "Miles walked", "mi", 0, ["earth_radius_mi", "wind_valley", "wind_hill", "wind_steep"],
      "Route miles on foot, summed over every walking leg. It is a floor: only the moves the Gospels narrate "
-     "are counted."),
+     "or imply are counted."),
     ("boat_miles", "Miles sailed", "mi", 0, ["earth_radius_mi", "wind_lake"],
      "Route miles by boat on the Sea of Galilee, summed over every crossing."),
     ("total_hours", "Hours in motion", "h", 0,

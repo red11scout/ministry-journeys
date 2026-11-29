@@ -15,7 +15,7 @@
       "festivals": 6,
       "differences": 17,
       "assumptions": 10,
-      "citations": 71,
+      "citations": 79,
       "calibration": 5,
       "method": 7
     },
@@ -26,7 +26,7 @@
     "broken": []
   },
   "scripture": {
-    "references_checked": 939,
+    "references_checked": 1079,
     "note": "Each is parsed and checked against the chapter and verse counts of its book."
   },
   "parity": {
@@ -238,7 +238,7 @@
     "legs": 59
   },
   "inputs": {
-    "source_sha256": "fe03ed5a28379de044711bcd9f03760c24af2aa5f66b043bc3002b005ea5188c",
+    "source_sha256": "51b1e7c3159a52ff49f2502529b3c21a556d03b6027a6eb5adcb49d7129c9bcd",
     "files": [
       "build_data.py",
       "schema.py",

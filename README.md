@@ -9,7 +9,7 @@ Live: https://ministry-journeys.vercel.app
 | File | What it is |
 |---|---|
 | `index.html` | The app. The data, the fonts and the formula engine travel inside it, so it works offline. |
-| `ministry_data.json` | The verified dataset: 65 stops, 59 legs, 40 places, 6 feasts, 17 Gospel differences, 71 cited works. |
+| `ministry_data.json` | The verified dataset: 65 stops, 59 legs, 40 places, 6 feasts, 17 Gospel differences, 79 cited works. |
 | `verification_report.json` | The build's own audit: 19 assertions, the parity counts and the engine versions. |
 | `schema.py` | Strict Pydantic v2 models. A verse that does not exist cannot enter the dataset. |
 | `build_data.py` | The pipeline. Pandas computes, HyperFormula recomputes, the build compares. |
@@ -20,8 +20,9 @@ Live: https://ministry-journeys.vercel.app
 | `voice.py` | The copy rules as a lint. The build and the QA gate both run it. |
 | `qa_check.py` | The headless QA gate: 311 checks in Chrome at 390x844 and 1440x900, light and dark. |
 | `publish_db.py` | Loads the dataset into Neon Postgres and adds the totals up again in SQL. |
-| `audit_ai.py` | An optional second read of the dataset by Claude. It advises and changes nothing. |
-| `REPORT.md` | The Phase 2 sign-off: every defect caught and fixed, and the final gate numbers. |
+| `audit_ai.py` | An optional review of the dataset by Claude through the API. It advises and changes nothing. |
+| `REPORT.md` | The Phase 2 sign-off and the second read: what was caught and fixed, what stays open or unverified, and the gate numbers. |
+| `qa/second_read.json` | The record of the second read of 26 November 2026: every finding, every source check and what was done with each. |
 | `DESIGN.md` | The design tokens and rules the page follows. |
 
 ## Run it
@@ -61,7 +62,7 @@ pnpm all
 | Festival trips to Jerusalem | 5 |
 | Stops | 65 |
 
-These totals are a floor. They count the moves the Gospels narrate between named places. Three preaching tours of Galilee and the months in Perea have no itinerary, so he walked more than this.
+These totals are a floor. They count the moves the Gospels narrate or imply between places, and each leg says which. Three preaching tours of Galilee and the months in Perea have no itinerary, so he walked more than this.
 
 ## How a figure is made
 
@@ -78,7 +79,7 @@ Each assumption sits in `source/notes.py` beside its source. The walking pace sl
 The build stops on any of these:
 
 - a Pydantic error or a broken reference between records
-- a Scripture reference outside the chapter and verse counts of its book (939 are checked)
+- a Scripture reference outside the chapter and verse counts of its book (1,079 are checked)
 - a cell where Pandas and HyperFormula differ
 - an ancient distance that the model misses by more than its tolerance
 - a total that does not add up
@@ -94,7 +95,7 @@ QA_URL=https://ministry-journeys.vercel.app/ uv run qa_check.py
 
 ## Scripture and sources
 
-Quotations follow the Berean Standard Bible, which is in the public domain. The rest is retold in plain words with chapter and verse. The order of events follows the harmonies of Robertson and of Thomas and Gundry. Where the Gospels differ, the page says so and names the scholars who explain the difference.
+Quotations follow the Berean Standard Bible, which is in the public domain. The rest is retold in plain words with chapter and verse. The order of events follows Robertson's harmony in the main. Where the Gospels differ, the page says so and names the scholars who explain the difference.
 
 ## Database
 
@@ -112,13 +113,15 @@ pnpm review
 
 Claude Opus 5.5 reads the dataset in batches and lists what looks wrong. It writes `qa/ai_audit.json` and changes nothing, and no number comes from it. It reads `ANTHROPIC_API_KEY` from `.env`. To list the batches without calling the API, run `uv run audit_ai.py --dry-run`.
 
+This script has not yet run against the API, because the project has no key. The second read of 26 November 2026 ran as subagent workflows in Claude Code instead. `REPORT.md` has the summary, and `qa/second_read.json` has every finding, every source check and what was done with each.
+
 ## Deploy
 
 ```bash
 vercel deploy --prod
 ```
 
-`.vercelignore` uploads three files: `index.html` and the two JSON files. `vercel.json` sets a Content Security Policy under which the page can load nothing from the network.
+`.vercelignore` lets four files through: `index.html`, `ministry_data.json`, `verification_report.json` and `vercel.json`. `vercel.json` sets a Content Security Policy under which the page can load nothing from the network.
 
 ## Secrets
 
@@ -126,6 +129,6 @@ Keys live in `.env`, which git ignores. `.env.example` lists the names.
 
 ## Licenses
 
-- HyperFormula 3.5.0 is GPL-3.0-only and runs here under its `gpl-v3` key. The engine ships inside `index.html`. Read the GPL before you publish the page: you owe readers this source under the same license, or you need a commercial HyperFormula license.
+- HyperFormula 3.5.0 is GPL-3.0-only and runs here under its `gpl-v3` key. The engine ships inside `index.html`. The page is already live. Read the GPL before you share it further. You owe readers this source under the same license, or you need a commercial HyperFormula license. A lawyer should confirm which applies.
 - Libre Franklin is under the SIL Open Font License 1.1.
 - The Berean Standard Bible is in the public domain.

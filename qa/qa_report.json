@@ -5,7 +5,7 @@
   "checks": 311,
   "failed": 0,
   "browser": "Chrome 158.0.8127.37",
-  "seconds": 169.2,
+  "seconds": 214.6,
   "viewports": [
    "390x844",
    "1440x900"
@@ -55,15 +55,15 @@
  },
  "facts": {
   "390x844 light": {
-   "journey_drawn_ms": 2905,
-   "engine_ms": 84,
+   "journey_drawn_ms": 2903,
+   "engine_ms": 85,
    "cells": 2785,
    "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
    "input_cells_shown": 412
   },
   "390x844 dark": {
-   "journey_drawn_ms": 2908,
-   "engine_ms": 85,
+   "journey_drawn_ms": 2925,
+   "engine_ms": 88,
    "cells": 2785,
    "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
    "input_cells_shown": 412
@@ -74,15 +74,15 @@
    "jerusalem": "8 pins shown, 0 stacked, 9 names, nearest pins 30 px apart"
   },
   "1440x900 light": {
-   "journey_drawn_ms": 2888,
-   "engine_ms": 84,
+   "journey_drawn_ms": 2920,
+   "engine_ms": 87,
    "cells": 2785,
    "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
    "input_cells_shown": 412
   },
   "1440x900 dark": {
-   "journey_drawn_ms": 2889,
-   "engine_ms": 84,
+   "journey_drawn_ms": 2927,
+   "engine_ms": 85,
    "cells": 2785,
    "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
    "input_cells_shown": 412
@@ -99,13 +99,13 @@
    "longest_shore_stretch_of_a_boat_leg_mi": 0.8
   },
   "slow phone": {
-   "drawn": 3635,
-   "paint": 136,
-   "engine": 518
+   "drawn": 3781,
+   "paint": 164,
+   "engine": 550
   },
   "copy": {
    "rendered_blocks": 385,
-   "words_rendered": 38854
+   "words_rendered": 43890
   }
  },
  "results": [
@@ -1305,7 +1305,7 @@
   },
   {
    "run": "1440x900 light",
-   "check": "text contrast meets WCAG AA in the formula inspector (6 colour pairs, lowest 4.93:1)",
+   "check": "text contrast meets WCAG AA in the formula inspector (5 colour pairs, lowest 5.33:1)",
    "ok": true,
    "detail": ""
   },

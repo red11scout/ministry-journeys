@@ -31,7 +31,7 @@ Read on a phone, often beside an open Bible. Also used on a desktop for teaching
 ## Capabilities and Constraints
 
 - Animated first-century map, journey playback with a scrubber, travel totals, charts, four-Gospel coverage, festival timeline, harmony notes, formula inspector with live sensitivity sliders, guided tour.
-- Totals are a documented floor: only the moves the Gospels narrate between named places are counted.
+- Totals are a documented floor: only the moves the Gospels narrate or imply between places are counted.
 - Every claim cites Scripture by chapter and verse, or a named historical source.
 - No horizontal overflow at 390px. 44px touch targets. Full keyboard use. Reduced-motion fallback.
 
@@ -43,7 +43,7 @@ Read on a phone, often beside an open Bible. Also used on a desktop for teaching
 
 ## Evidence on Hand
 
-`ministry_data.json` (65 stops, 59 legs, 40 places, 6 festivals, 17 Gospel differences, 71 citations) and `verification_report.json`, both written by `build_data.py`. Map outlines are hand-drawn approximations and are labeled as such.
+`ministry_data.json` (65 stops, 59 legs, 40 places, 6 festivals, 17 Gospel differences, 79 citations) and `verification_report.json`, both written by `build_data.py`. Map outlines are hand-drawn approximations and are labeled as such.
 
 ## Product Principles
 

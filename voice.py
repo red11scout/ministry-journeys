@@ -10,7 +10,9 @@ import re
 
 _RULES: list[tuple[str, re.Pattern]] = [
     ("banned word", re.compile(
-        r"\b(?:delv|tapestr|testament|pivotal|crucial|underscor|showcas|landscape|meticulous|interplay|bolster"
+        # "New Testament" and "Old Testament" are names, and one cited book has the first in its title
+        r"\b(?:delv|tapestr|(?<!New )(?<!Old )testament|pivotal|crucial|underscor|showcas|landscape|meticulous"
+        r"|interplay|bolster"
         r"|vibrant|enduring|foster|garner|robust|seamless|leverag|utiliz|holistic|nestled|breathtaking|boast)\w*",
         re.I)),
     ("dash used as a connector", re.compile(r"\s?[—–]\s?")),
@@ -44,6 +46,7 @@ def lint(text: str) -> list[str]:
 if __name__ == "__main__":
     assert not lint("He left the village and walked south to the river. John baptized him.")
     assert not lint("They did not know him. He explained the Scriptures on the road.")
+    assert not lint("The Sea of Galilee and Its Fishermen in the New Testament")
     bad = {
         "It is a testament to his enduring love.": 2,
         "The road — steep and long — climbs to the city.": 2,
