@@ -127,7 +127,7 @@ vercel deploy --prod
 
 `.vercelignore` lets six files through: `index.html`, `ministry_data.json`, `verification_report.json`, `LICENSE.txt`, `THIRD-PARTY-NOTICES.txt` and `vercel.json`. `vercel.json` sets a Content Security Policy under which the page can load nothing from the network.
 
-The page links to this repository as its source, and its footer sends readers to the newest tag whose name starts with `live-`. In a fresh clone, link the folder to the Vercel project first with `vercel link`. Deploy from a clean checkout of a commit on `main`. Then tag that commit with the date, as in `live-2026-11-29`, and push the tag. For a second deploy on one day, add a letter, as in `live-2026-11-29b`. Tag every deploy, and keep every `live` tag. A rollback gets a new tag on the commit it restores.
+The page links to this repository as its source, and its footer says that the source of the build is the newest tag whose name starts with `live-`. In a fresh clone, link the folder to the Vercel project first with `vercel link`. Deploy from a clean checkout of a commit on `main`. Then tag that commit with the date in US Eastern time, as in `live-2026-11-29`, and push the tag. For a second deploy on one day, add a letter, as in `live-2026-11-29b`. Tag every deploy, and keep every `live` tag. A rollback gets a new tag on the commit it restores. The first tag is `live-2026-11-29`, and earlier deploys carry none. `main` can sit ahead of the newest `live-` tag when a commit changes no file the site serves. The tag still names the commit the page was built from.
 
 ## Corrections
 
@@ -153,6 +153,6 @@ The page carries work by other people:
 - Libre Franklin is under the SIL Open Font License 1.1.
 - `THIRD-PARTY-NOTICES.txt` gives the copyright line and the license text of each part, with the libraries inside HyperFormula's file. Update it when you change the engine or the font.
 
-The footer of the live page links to the license, to the notices, to the engine's source and to this repository. The newest tag whose name starts with `live-` is the source of the page on the site.
+The footer of the live page links to the license, to the notices, to the engine's source and to this repository. The newest tag whose name starts with `live-` is the source of the page on the site. Keep this repository public for as long as the site serves the page, because the page points here for its source.
 
 If you pass on a saved copy of the page, send `LICENSE.txt` with it. The page carries the notices inside.
