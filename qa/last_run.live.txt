@@ -6,6 +6,7 @@
 1440x900 map
 deep pass
 slow phone
+license
 
   390x844 light           69 passed
   390x844 dark            69 passed
@@ -15,7 +16,7 @@ slow phone
   1440x900 map            11 passed
   deep                    13 passed
   slow phone               1 passed
+  license                  4 passed
   copy                     1 passed
 
-QA PASSED: 311 of 311 checks in 172.0 s on Chrome 158.0.8127.37
-live exit=0
+QA PASSED: 315 of 315 checks in 175.8 s on Chrome 158.0.8127.37
