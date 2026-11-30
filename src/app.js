@@ -824,9 +824,13 @@ function renderMethod() {
   const kinds = [...new Set(D.citations.map((c) => c.kind))];
   $('#sources').replaceChildren(h('h3', null, 'Sources'), h('p', { class: 'sub' }, `${D.citations.length} works are cited.`),
     h('div', { style: 'margin-top:10px' }, kinds.map((k) => { const list = D.citations.filter((c) => c.kind === k); return h('details', { class: 'note' }, h('summary', null, `${k} (${list.length})`, icon('down')), h('ul', null, list.map((c) => cite(c.id)))); })));
+  const pair = (label, href, text) => h('span', { class: 'pair' }, `${label}: `, h('a', { href }, text), '.');  // a label stays on the line of its link
   $('#foot').replaceChildren(
-    h('p', null, 'Data: ', h('a', { href: 'ministry_data.json' }, 'ministry_data.json'), '. Checks: ', h('a', { href: 'verification_report.json' }, 'verification_report.json'), '.'),
-    h('p', null, `${D.meta.engine} runs the formulas, under the GPL-3.0 license. The type is Libre Franklin, under the SIL Open Font License. The map outlines are drawn by hand and are approximate.`),
+    h('p', null, pair('Data', 'ministry_data.json', 'ministry_data.json'), ' ', pair('Checks', 'verification_report.json', 'verification_report.json')),
+    h('p', null, pair('License', 'LICENSE.txt', 'GNU GPL, version 3'), ' ', pair('Source', 'https://github.com/red11scout/ministry-journeys', 'this project on GitHub'), ' ',
+      pair('Engine', `https://github.com/handsontable/hyperformula/tree/${D.meta.engine.split(' ').pop()}`, `${D.meta.engine} on GitHub`), ' ', pair('Notices', 'THIRD-PARTY-NOTICES.txt', 'third-party notices')),
+    h('p', null, `Copyright 2026 red11scout. This page is free software. You may share it and change it under the GNU General Public License, version 3. It comes with no warranty. The source of this build is the newest tag in the project on GitHub whose name starts with 'live-'.`),
+    h('p', null, `${D.meta.engine} by Handsoncode runs the formulas, under the same license. The type is Libre Franklin, under the SIL Open Font License. The notices name each part the page carries and its license. The map outlines are drawn by hand and are approximate.`),
     h('p', { class: 'mono' }, `Version ${D.meta.version}. Source hash ${D.meta.source_sha256.slice(0, 16)}.`));
 }
 function renderVerify() {

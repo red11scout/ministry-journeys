@@ -338,6 +338,7 @@ details.note p { font-size: 14.5px; color: var(--ink-2); max-width: 68ch; }
 .cite small { display: block; color: var(--ink-3); font-size: 13px; }
 .foot { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-3); display: grid; gap: 6px; max-width: 70ch; }
 .foot a { display: inline-block; padding: 12px 0; color: var(--ink-2); }
+.foot .pair { white-space: nowrap; }
 
 /* Drawer */
 dialog { color: var(--ink); }

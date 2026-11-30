@@ -2,6 +2,7 @@
 name = "ministry-journeys"
 version = "1.0.0"
 description = "The ministry journeys of Jesus across the four Gospels: a verified dataset and a single-file interactive map."
+license = "GPL-3.0-only"
 requires-python = ">=3.12"
 dependencies = [
     "pydantic>=2.9",

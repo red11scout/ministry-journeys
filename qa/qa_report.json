@@ -2,10 +2,10 @@
  "summary": {
   "passed": true,
   "target": "index.html",
-  "checks": 311,
+  "checks": 315,
   "failed": 0,
   "browser": "Chrome 158.0.8127.37",
-  "seconds": 214.6,
+  "seconds": 172.5,
   "viewports": [
    "390x844",
    "1440x900"
@@ -47,6 +47,10 @@
     "passed": 1,
     "failed": 0
    },
+   "license": {
+    "passed": 4,
+    "failed": 0
+   },
    "copy": {
     "passed": 1,
     "failed": 0
@@ -55,15 +59,15 @@
  },
  "facts": {
   "390x844 light": {
-   "journey_drawn_ms": 2903,
-   "engine_ms": 85,
+   "journey_drawn_ms": 2896,
+   "engine_ms": 84,
    "cells": 2785,
    "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
    "input_cells_shown": 412
   },
   "390x844 dark": {
-   "journey_drawn_ms": 2925,
-   "engine_ms": 88,
+   "journey_drawn_ms": 2923,
+   "engine_ms": 85,
    "cells": 2785,
    "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
    "input_cells_shown": 412
@@ -74,15 +78,15 @@
    "jerusalem": "8 pins shown, 0 stacked, 9 names, nearest pins 30 px apart"
   },
   "1440x900 light": {
-   "journey_drawn_ms": 2920,
-   "engine_ms": 87,
+   "journey_drawn_ms": 2908,
+   "engine_ms": 84,
    "cells": 2785,
    "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
    "input_cells_shown": 412
   },
   "1440x900 dark": {
-   "journey_drawn_ms": 2927,
-   "engine_ms": 85,
+   "journey_drawn_ms": 2914,
+   "engine_ms": 83,
    "cells": 2785,
    "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
    "input_cells_shown": 412
@@ -99,13 +103,13 @@
    "longest_shore_stretch_of_a_boat_leg_mi": 0.8
   },
   "slow phone": {
-   "drawn": 3781,
-   "paint": 164,
-   "engine": 550
+   "drawn": 3626,
+   "paint": 140,
+   "engine": 507
   },
   "copy": {
    "rendered_blocks": 385,
-   "words_rendered": 43890
+   "words_rendered": 43968
   }
  },
  "results": [
@@ -477,13 +481,13 @@
   },
   {
    "run": "390x844 light",
-   "check": "no control lies under another on the page (251 controls)",
+   "check": "no control lies under another on the page (255 controls)",
    "ok": true,
    "detail": ""
   },
   {
    "run": "390x844 light",
-   "check": "every touch target is at least 44 by 44 px on the page (251 measured)",
+   "check": "every touch target is at least 44 by 44 px on the page (255 measured)",
    "ok": true,
    "detail": ""
   },
@@ -891,13 +895,13 @@
   },
   {
    "run": "390x844 dark",
-   "check": "no control lies under another on the page (251 controls)",
+   "check": "no control lies under another on the page (255 controls)",
    "ok": true,
    "detail": ""
   },
   {
    "run": "390x844 dark",
-   "check": "every touch target is at least 44 by 44 px on the page (251 measured)",
+   "check": "every touch target is at least 44 by 44 px on the page (255 measured)",
    "ok": true,
    "detail": ""
   },
@@ -1305,7 +1309,7 @@
   },
   {
    "run": "1440x900 light",
-   "check": "text contrast meets WCAG AA in the formula inspector (5 colour pairs, lowest 5.33:1)",
+   "check": "text contrast meets WCAG AA in the formula inspector (6 colour pairs, lowest 4.93:1)",
    "ok": true,
    "detail": ""
   },
@@ -1371,7 +1375,7 @@
   },
   {
    "run": "1440x900 light",
-   "check": "no control lies under another on the page (255 controls)",
+   "check": "no control lies under another on the page (259 controls)",
    "ok": true,
    "detail": ""
   },
@@ -1713,7 +1717,7 @@
   },
   {
    "run": "1440x900 dark",
-   "check": "text contrast meets WCAG AA in the formula inspector (6 colour pairs, lowest 5.96:1)",
+   "check": "text contrast meets WCAG AA in the formula inspector (5 colour pairs, lowest 6.43:1)",
    "ok": true,
    "detail": ""
   },
@@ -1779,7 +1783,7 @@
   },
   {
    "run": "1440x900 dark",
-   "check": "no control lies under another on the page (255 controls)",
+   "check": "no control lies under another on the page (259 controls)",
    "ok": true,
    "detail": ""
   },
@@ -1966,6 +1970,30 @@
   {
    "run": "slow phone",
    "check": "at a 4x CPU slowdown the page paints within two seconds and the journey is drawn within five",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "license",
+   "check": "the footer gives the copyright line, the license, the lack of warranty and the tag that holds the build, and it links to the license, the notices, the source and the engine's source",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "license",
+   "check": "the page carries the third-party notices in a comment, word for word",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "license",
+   "check": "the license file holds the GNU General Public License, version 3, and the notices name the engine in the page and the typeface",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "license",
+   "check": "the license and the notices sit beside the page, byte for byte, the upload list lets both through, and a served copy comes as UTF-8 text",
    "ok": true,
    "detail": ""
   },

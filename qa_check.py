@@ -18,7 +18,9 @@ import re
 import statistics
 import sys
 import time
+import urllib.request
 from pathlib import Path
+from urllib.parse import urljoin
 
 from playwright.sync_api import sync_playwright
 
@@ -1003,6 +1005,31 @@ def slow_phone(browser):
     ctx.close()
 
 
+def license_notice(browser):
+    print("license")
+    ctx, page, _ = open_page(browser, 390, 844, seen=True)
+    page.goto(URL)
+    until(page, READY, 60000)
+    foot = page.evaluate("({ text: document.getElementById('foot').innerText, links: [...document.querySelectorAll('#foot a')].map((a) => a.getAttribute('href')),"
+                         " notices: [...document.body.childNodes].filter((n) => n.nodeType === 8).map((n) => n.data).pop() || '' })")
+    ctx.close()
+    links = {"LICENSE.txt", "THIRD-PARTY-NOTICES.txt", "https://github.com/red11scout/ministry-journeys", "https://github.com/handsontable/hyperformula/tree/" + D["meta"]["engine"].split()[-1]}
+    check("license", "the footer gives the copyright line, the license, the lack of warranty and the tag that holds the build, and it links to the license, the notices, the source and the engine's source",
+          all(words in foot["text"] for words in ("Copyright", "GNU General Public License, version 3", "no warranty", "starts with 'live-'"))
+          and links <= set(foot["links"]) and re.fullmatch(r"HyperFormula \d+\.\d+\.\d+", D["meta"]["engine"]), [foot["text"], foot["links"]])
+    notices, terms = (ROOT / "THIRD-PARTY-NOTICES.txt").read_text(encoding="utf-8"), (ROOT / "LICENSE.txt").read_text(encoding="utf-8")
+    check("license", "the page carries the third-party notices in a comment, word for word", foot["notices"].strip("\n") == notices.strip("\n"), [len(foot["notices"]), foot["notices"][:60]])
+    check("license", "the license file holds the GNU General Public License, version 3, and the notices name the engine in the page and the typeface",
+          "GNU GENERAL PUBLIC LICENSE" in terms and "Version 3, 29 June 2007" in terms and all(part in notices for part in (D["meta"]["engine"], "Libre Franklin")), [len(terms), len(notices)])
+    live, served = bool(os.environ.get("QA_URL")), {}
+    for name in ("LICENSE.txt", "THIRD-PARTY-NOTICES.txt"):
+        with urllib.request.urlopen(urljoin(URL, name), timeout=30) as r:
+            served[name] = [r.read() == (ROOT / name).read_bytes(), r.headers.get_content_type(), r.headers.get_content_charset()]
+    allowed = (ROOT / ".vercelignore").read_text(encoding="utf-8").split()
+    check("license", "the license and the notices sit beside the page, byte for byte, the upload list lets both through, and a served copy comes as UTF-8 text",
+          all(same and (not live or (kind, charset) == ("text/plain", "utf-8")) for same, kind, charset in served.values()) and all(f"!/{name}" in allowed for name in served), [served, allowed])
+
+
 def copy_audit():
     hits = []
     for where, text in prose:
@@ -1046,6 +1073,7 @@ def main() -> int:
             guarded(f"{w}x{h} map", map_sweep, browser, w, h)
         guarded("deep", deep, browser)
         guarded("slow phone", slow_phone, browser)
+        guarded("license", license_notice, browser)
         version = browser.version
         browser.close()
     copy_audit()
