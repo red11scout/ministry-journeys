@@ -1,6 +1,8 @@
-# The site is three built files. Only they and vercel.json are uploaded.
+# The site is three built files and two license files. Only they and vercel.json are uploaded.
 /*
 !/index.html
 !/ministry_data.json
 !/verification_report.json
+!/LICENSE.txt
+!/THIRD-PARTY-NOTICES.txt
 !/vercel.json

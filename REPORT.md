@@ -2,6 +2,8 @@
 
 The Ministry Journeys of Jesus, version 1.0.0, 25 November 2026.
 
+In this report "I" is Claude, the AI model from Anthropic that built and edited the project in Claude Code. "You" is the owner of the project.
+
 Phase 2 reviewed the rendered app three ways: as a design lead, as a Reformed biblical scholar and as a QA engineer. Nothing was rewritten from scratch. Every defect listed here is fixed. After the last fix the data was rebuilt, and the gate ran again on the local file and on the live site.
 
 Live: https://ministry-journeys.vercel.app
@@ -21,6 +23,8 @@ Live: https://ministry-journeys.vercel.app
 | Horizontal overflow at 390 px | 0 on the page, in the stop drawer and in the formula inspector, light and dark |
 | Broken SVG | 0 |
 | Neon Postgres | The SQL sums of the legs equal the build's totals |
+
+This table is the build of 25 November. The gate now runs 315 checks, and the section on the publication of the source gives the latest run.
 
 The gate runs in Chrome 158 at 390x844 and 1440x900, each in light and dark. On the live site the journey is drawn 3.2 seconds after the page opens, and the formula engine starts in under a tenth of a second.
 
@@ -115,9 +119,9 @@ Checked against five Checklist Design checklists, from the rendered screenshots 
 | Slider | Style, steps of 0.05, handle, labels | The pressed state does not show in still screenshots | |
 ## Second read, 26 November 2026
 
-`audit_ai.py` did not run. The project still has no `ANTHROPIC_API_KEY`, in `.env` or in the shell, so the script is untested against the API. I ran the second read as subagent workflows in Claude Code: 602 agents in eighteen passes. Fifteen passes ran on 26 November. The last three ran on 29 November: a second audit of this write-up, a check of the fixes it led to, and a sweep for statements the corrections had left stale. The count leaves out one fetch agent that I ran myself to open Luca's study. I wrote the record on 27 November and this section on 29 November. I wrote the record out again on 29 November to add the second audit, the fix check and the sweep, and its `record_written` field reads 29 November. `qa/second_read.json` records every finding, every source check and what was done with each. No figure on the page comes from it.
+`audit_ai.py` did not run. The project still has no `ANTHROPIC_API_KEY`, in `.env` or in the shell, so the script is untested against the API. I ran the second read as subagent workflows in Claude Code: 602 agents in eighteen passes. Fifteen passes ran on 26 November. The last three ran on 29 November: a second audit of this write-up, a check of the fixes it led to, and a sweep for statements the corrections had left stale. The count leaves out one fetch agent that I ran myself to open Luca's study. I wrote the record on 27 November and this section on 29 November. I wrote the record out again on 29 November to add the second audit, the fix check and the sweep, and its `record_written` field reads 29 November. I wrote it out once more that day for the publication of the source, and its last limit says what changed. `qa/second_read.json` records every finding, every source check and what was done with each. No figure on the page comes from it.
 
-I committed the fixes to the branch `review/second-read-fixes` on 29 November and opened a pull request against `main`. The same day I deployed the build to the live site and loaded it into the Neon database. The section on the gate gives the checks I ran on both.
+I committed the fixes to the branch `review/second-read-fixes` on 29 November and merged them into `main` the same day, as pull request 1. That day I also deployed the build to the live site and loaded it into the Neon database. The section on the gate gives the checks I ran on both.
 
 ### What ran
 
@@ -268,12 +272,50 @@ I deployed this build to the live site on 29 November, from the commit on the br
 - Two sites refused the fetch tool through their robots files, Open Library and bible.helloao.org. I did not work around either. The publisher of Nun's booklet is unconfirmed for that reason.
 - Two readers in the fourth source check each saved a PDF to a temporary folder outside the project, against their brief. The files are not in the project.
 
+## Publication of the source, 29 November 2026
+
+HyperFormula is free to use under the GNU General Public License, version 3. The page ships the engine. I read that license as asking for the source of the page on the same terms, and no lawyer has confirmed that reading. On 29 November you chose to publish the source. This section says what I changed and what I checked before making the repository public.
+
+### What changed
+
+- `LICENSE.txt` holds the license. `package.json` and `pyproject.toml` name it as GPL-3.0-only.
+- `THIRD-PARTY-NOTICES.txt` gives the copyright line and the license text of HyperFormula, of the six parts inside its file and of Libre Franklin. A script copied each text from the license file of the installed package or from the notice inside HyperFormula's file. Two texts came from the projects' own repositories. HyperFormula's file names core-js 3.50.0 and points to its license, so I took that text from the release in the core-js repository. The npm package of chevrotain leaves out its NOTICE file, so I took that file from the repository at the tag of the release. The script is not in the repository. From here on the file is edited by hand.
+- `build_html.py` puts a copy of the notices into `index.html` as a comment, so a saved copy of the page carries them.
+- The footer of the page now gives the copyright line, the license and the lack of warranty. It links to the license, to the notices, to the repository and to HyperFormula's source, and it tells the reader which tag holds the build. The links sit in a row of their own, so the lines of the text keep an even height on a phone.
+- `.vercelignore` lets `LICENSE.txt` and `THIRD-PARTY-NOTICES.txt` through, so the site serves both beside the page.
+- `package.json` pins HyperFormula at 3.5.0 and the font package at 5.3.0. The lockfile already held both versions.
+- `qa_check.py` has four new checks, in a run named `license`. They test the footer notice and its links, the copy of the notices inside the page, the text of the two license files, and that both files sit beside the page and are on the upload list. The gate now runs 315 checks.
+- `README.md` has a license section, a caution about `pnpm db`, a line on corrections and the rule for tagging a deploy.
+- I brought the second-read section and the list of what is not verified up to date with the merge of pull request 1.
+- `qa/qa_report.json` and `qa/last_run.txt` hold the gate's run on this build.
+- In the record I put five notes into my own words. They quoted D. A. Carson or John Wenham at length, from pages that quote the two books. I also changed two verse fragments in other notes to the wording of the Berean Standard Bible, and I added a pointer to five rows of the second write-up audit. The last limit of the record lists each one.
+
+No file behind the source hash changed. The dataset, the totals, the version and the source hash are those of the build before this one. For the same reason the dataset still writes HyperFormula's license as GPL-3.0. The exact name is GPL-3.0-only, and the license files and the manifests use it.
+
+### What I checked
+
+- I searched every version of every file in the history for keys, tokens, connection strings, local paths, addresses and account identifiers, and found none. The commits carry the author name set in Git and a GitHub no-reply address.
+- A fresh clone of `main` rebuilt `index.html`, `ministry_data.json` and `verification_report.json` byte for byte.
+- An audit ran as a workflow of 38 agents. Twenty-three readers went through the record, the documents, the history, the licenses of the bundled parts and the terms of the GPL. Fifteen checkers tested what they raised. The readers raised 75 problems, and the checkers upheld 66 and called 9 judgment calls. Three were blockers, and all three were the missing license. Twenty-one more called for a fix. This change makes most of them, and the switch to public, the deploy and the tag make the rest. The other 51 were notes.
+- A review of the change ran as a workflow of 12 agents before I committed it. Six readers took the terms of the GPL, the notices, the truth of the documents, the prose, safety and the plan. Six checkers tested what they raised. The readers raised 53 problems, and none was a blocker. The checkers upheld 13 problems that called for a fix and 13 notes, called 23 judgment calls and refuted 4. Ten of the 13 are met in the files. The other three set the order of the release: read the pull requests again before the switch to public, deploy before the tag, and confirm that issues are open on the repository.
+- A second review, of the final change, ran as a workflow of 10 agents: five readers and five checkers. The readers raised 48 problems, and none was a blocker. The checkers upheld 9 that called for a fix and 12 notes, called 21 judgment calls and refuted 6. Six of the 9 are met in the files: three changes to the license checks in the gate, a line in `README.md` on linking a fresh clone to Vercel, and two corrections of fact, one in `REPORT.md` and one in the record. The other three are steps of the release: read both pull requests before the switch to public, confirm that GitHub detects the license, and check the served files and the response headers after the deploy. From the notes I took one change to the page, the row of footer links. No review read that last change. The gate and my own look at the footer at both widths checked it.
+- The gate passed on this build: 315 of 315 checks in 172.5 s on Chrome 158.0.8127.37. I also read the footer in headless Chrome at 390 and 1440 px wide. Its six links are each at least 44 px high and wide, nothing overflows, and the console is clean.
+- The audit asked where the content came from. I wrote the coordinates and elevations of the places into `source/places.py` by hand, from what I know of each site, and imported no outside dataset. I drew the icons and the map outlines for this page. To my knowledge the repository holds no outside data or artwork besides the parts named in `THIRD-PARTY-NOTICES.txt`, and what it quotes it cites. No tool can prove that from the files.
+- Issues are open on the repository, so the line on corrections in `README.md` works.
+
+### What is yours to settle
+
+- The copyright line names the GitHub account, `red11scout`. It should name whoever holds the copyright, a person or an organization. Change it if that is someone else.
+- The license covers the dataset and the prose as well as the code. I assume you hold the copyright in all of it. If you do, you can offer the dataset on other terms as well. If anyone else has a claim to the work, an employer or a client for example, settle that first.
+- I am an AI model, and I wrote most of the code and the prose at your direction. How far copyright covers work made this way is unsettled, and it differs by country. The notice claims for you whatever copyright there is in the project.
+- No lawyer read the license notice or the third-party notices. They follow my reading of the licenses, the audit and the two reviews above.
+
 ## Not verified, and the calls that are yours
 
 - Scholar attributions and citations were checked in the second read against web pages, public-domain texts, reviews and catalog records, as far as the readers could reach them. For many works no reader opened the book. The section above lists what they could not reach.
 - `audit_ai.py` has still not run, because the project has no `ANTHROPIC_API_KEY`. The second read ran as subagent workflows instead. To test the script, add a key to `.env` and run `pnpm review`. One sentence of its prompt changed after the sweep, and that is untested too.
-- The second-read fixes are committed on the branch `review/second-read-fixes`. I pushed the branch and opened a pull request against `main` on 29 November. The build is on the live site and in Neon. Until the pull request is merged, `main` holds the build of 25 November and the live site holds this one. Merging should deploy nothing. The repository has no CI, GitHub records no deployments for it, and I deployed with the Vercel CLI. Besides the dataset and its sources, the commit holds the built `index.html`, `verification_report.json` and `qa/qa_report.json`, and changes to `schema.py` (Joshua 18 is now in the verse table, and one comment), `voice.py` (the lint change above), `src/app.js` (the three captions), `build_data.py` (the line under the walking total), `PRODUCT.md` (the same sentence, and the count of citations), `audit_ai.py` (one sentence of its prompt), `.gitignore` (it now ignores a folder of browser logs), `.vercelignore` (one comment), `README.md` and `REPORT.md`. `qa/second_read.json` is new. A second commit records the deploy. It changes this report, limit 13 of the record, the gate's report on the live site, and `qa/last_run.txt` and `qa/last_run.live.txt`, the logs of the gate's last run on the file and on the live site.
+- The second-read fixes went into `main` on 29 November, as pull request 1 from the branch `review/second-read-fixes`. I had deployed the build to the live site from that branch earlier the same day and loaded it into Neon. The merge deployed nothing. The repository has no CI, GitHub records no deployments for it, and I deploy with the Vercel CLI. Besides the dataset and its sources, the first commit holds the built `index.html`, `verification_report.json` and `qa/qa_report.json`, and changes to `schema.py` (Joshua 18 is now in the verse table, and one comment), `voice.py` (the lint change above), `src/app.js` (the three captions), `build_data.py` (the line under the walking total), `PRODUCT.md` (the same sentence, and the count of citations), `audit_ai.py` (one sentence of its prompt), `.gitignore` (it now ignores a folder of browser logs), `.vercelignore` (one comment), `README.md` and `REPORT.md`. `qa/second_read.json` is new. A second commit records the deploy. It changes this report, limit 13 of the record, the gate's report on the live site, and `qa/last_run.txt` and `qa/last_run.live.txt`, the logs of the gate's last run on the file and on the live site.
 - Yours to settle from the second read: the 258 judgment calls, the translation words at stops 16, 46, 49, 53 and 54, the three confirmed findings I did not apply (the other views on the order of the temptations, the Text label on leg 10 and the John parallel for the mocking at stop 57), the labels of legs 20 and 30, the reworded captions, the two map points, the two sentences on the Table of Christ, the phrase 'to the disciples' in the note on the Sermon on the Mount and the Sermon on the Plain, and the wording of the three fields the sweep changed.
-- HyperFormula is GPL-3.0-only, and the page ships it. The page is already live. Before you share it further, either publish this source under the GPL or buy a commercial HyperFormula license. That is my reading of the license, and a lawyer should confirm it.
+- HyperFormula is GPL-3.0-only, and the page ships it. This change publishes the project's source under the same license. The section on the publication says what changed and lists four things that are yours to settle.
 - The map outlines are drawn by hand and are approximate. The page says so.
 - The model's road to Emmaus is 21.2 percent short of Luke's sixty stadia. That row is shown and is not enforced, because the site is disputed and the page grades it Uncertain.

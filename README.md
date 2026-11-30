@@ -15,15 +15,17 @@ Live: https://ministry-journeys.vercel.app
 | `build_data.py` | The pipeline. Pandas computes, HyperFormula recomputes, the build compares. |
 | `source/` | The journey as written: places, stops, notes and citations. Edit the content here. |
 | `src/` | The page's HTML, CSS and JavaScript before they are joined. |
-| `build_html.py` | Joins `src/`, the data, the fonts and the engine into `index.html`. |
+| `build_html.py` | Joins `src/`, the data, the fonts, the engine and the third-party notices into `index.html`. |
 | `verify_hf.mjs` | Runs the workbook in HyperFormula under Node during the build. |
 | `voice.py` | The copy rules as a lint. The build and the QA gate both run it. |
-| `qa_check.py` | The headless QA gate: 311 checks in Chrome at 390x844 and 1440x900, light and dark. |
+| `qa_check.py` | The headless QA gate: 315 checks in Chrome at 390x844 and 1440x900, light and dark. |
 | `publish_db.py` | Loads the dataset into Neon Postgres and adds the totals up again in SQL. |
 | `audit_ai.py` | An optional review of the dataset by Claude through the API. It advises and changes nothing. |
-| `REPORT.md` | The Phase 2 sign-off and the second read: what was caught and fixed, what stays open or unverified, and the gate numbers. |
+| `REPORT.md` | The sign-off on the review of the first build (Phase 2), the second read and the publication of the source: what was caught and fixed, what stays open or unverified, and the gate numbers. |
 | `qa/second_read.json` | The record of the second read of 26 November 2026: every finding, every source check and what was done with each. |
 | `DESIGN.md` | The design tokens and rules the page follows. |
+| `LICENSE.txt` | The GNU General Public License, version 3. The site serves it beside the page. |
+| `THIRD-PARTY-NOTICES.txt` | The copyright lines and license texts of the engine, the libraries inside it and the typeface. The page carries a copy in a comment, and the site serves the file too. |
 
 ## Run it
 
@@ -50,6 +52,8 @@ pnpm all
 | `pnpm qa` | Runs the gate and writes `qa/qa_report.json`. |
 | `pnpm db` | Publishes the dataset to Neon. |
 | `pnpm review` | Runs the Claude review. |
+
+`pnpm all` needs no keys. `pnpm db` and `pnpm review` read `.env`. Copy `.env.example` to `.env` and fill in the keys you use.
 
 ## The figures
 
@@ -103,7 +107,7 @@ Quotations follow the Berean Standard Bible, which is in the public domain. The 
 pnpm db
 ```
 
-This loads the dataset into the `ministry` schema of a Neon Postgres database. Then it adds up the legs in SQL and compares the sums with the build. It reads `DATABASE_URL` from `.env`. The loader uses psycopg and plain SQL because the pipeline is Python.
+This step is optional, and the page never reads the database. It loads the dataset into the `ministry` schema of a Neon Postgres database. Then it adds up the legs in SQL and compares the sums with the build. It reads `DATABASE_URL` from `.env`, so point that at a database of your own. Each run drops the `ministry` schema and loads it again in one transaction. A run stops if it finds a `ministry` schema it did not make. The loader uses psycopg and plain SQL because the pipeline is Python.
 
 ## The Claude review
 
@@ -121,14 +125,34 @@ This script has not yet run against the API, because the project has no key. The
 vercel deploy --prod
 ```
 
-`.vercelignore` lets four files through: `index.html`, `ministry_data.json`, `verification_report.json` and `vercel.json`. `vercel.json` sets a Content Security Policy under which the page can load nothing from the network.
+`.vercelignore` lets six files through: `index.html`, `ministry_data.json`, `verification_report.json`, `LICENSE.txt`, `THIRD-PARTY-NOTICES.txt` and `vercel.json`. `vercel.json` sets a Content Security Policy under which the page can load nothing from the network.
+
+The page links to this repository as its source, and its footer sends readers to the newest tag whose name starts with `live-`. In a fresh clone, link the folder to the Vercel project first with `vercel link`. Deploy from a clean checkout of a commit on `main`. Then tag that commit with the date, as in `live-2026-11-29`, and push the tag. For a second deploy on one day, add a letter, as in `live-2026-11-29b`. Tag every deploy, and keep every `live` tag. A rollback gets a new tag on the commit it restores.
+
+## Corrections
+
+If you find a mistake, open an issue on GitHub. Name the stop, the leg between two stops or the note, and give the source you read.
+
+Where the page says what a modern scholar holds, it rests on the cited work or on a named report of that work. `REPORT.md` lists the works no reader could open.
 
 ## Secrets
 
 Keys live in `.env`, which git ignores. `.env.example` lists the names.
 
-## Licenses
+## License
 
-- HyperFormula 3.5.0 is GPL-3.0-only and runs here under its `gpl-v3` key. The engine ships inside `index.html`. The page is already live. Read the GPL before you share it further. You owe readers this source under the same license, or you need a commercial HyperFormula license. A lawyer should confirm which applies.
+Copyright 2026 red11scout.
+
+This project is free software under the GNU General Public License, version 3 (GPL-3.0-only). You may use it, change it and share it under that license. It comes with no warranty. The text is in `LICENSE.txt`.
+
+The license covers the code, the dataset and the prose written for this project. Scripture quotations follow the Berean Standard Bible, which is in the public domain. Short quotations from other writers remain theirs.
+
+The page carries work by other people:
+
+- HyperFormula 3.5.0 by Handsoncode is GPL-3.0-only and runs here under its `gpl-v3` key. The engine ships inside `index.html`, and this project offers the page as a whole under the same license. The engine's source is at https://github.com/handsontable/hyperformula/tree/3.5.0.
 - Libre Franklin is under the SIL Open Font License 1.1.
-- The Berean Standard Bible is in the public domain.
+- `THIRD-PARTY-NOTICES.txt` gives the copyright line and the license text of each part, with the libraries inside HyperFormula's file. Update it when you change the engine or the font.
+
+The footer of the live page links to the license, to the notices, to the engine's source and to this repository. The newest tag whose name starts with `live-` is the source of the page on the site.
+
+If you pass on a saved copy of the page, send `LICENSE.txt` with it. The page carries the notices inside.
