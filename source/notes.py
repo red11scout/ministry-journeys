@@ -514,7 +514,10 @@ CITATIONS = [
     cite("rainey_notley", "Geography", "Anson F. Rainey and R. Steven Notley",
          "The Sacred Bridge: Carta's Atlas of the Biblical World", "2006",
          "Site identifications for the Gospel period, including Bethany beyond the Jordan, Magadan and "
-         "Ephraim."),
+         "Ephraim, and the tribal borders of Joshua 13 to 19."),
+    cite("aharoni_land", "Geography", "Yohanan Aharoni", "The Land of the Bible: A Historical Geography",
+         "1979", "The borders of Canaan in Numbers 34 and the tribal boundaries of Joshua 13 to 19, traced town by "
+         "town. The tribal overlay follows these lines."),
     cite("dorsey_roads", "Geography", "David A. Dorsey", "The Roads and Highways of Ancient Israel", "1991",
          "A study of the roads of ancient Israel in the time of the Hebrew Bible. The map assumes the same "
          "lines still served in the first century."),

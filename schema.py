@@ -32,8 +32,10 @@ VERSES: dict[str, list[int]] = {
 OTHER: dict[str, dict[int, int]] = {
     "Exodus": {12: 51},
     "Leviticus": {23: 44},
+    "Numbers": {32: 42, 34: 29},
     "Deuteronomy": {16: 22},
-    "Joshua": {3: 17, 18: 28},
+    "Joshua": {3: 17, 13: 33, 15: 63, 16: 10, 17: 18, 18: 28, 19: 51, 21: 45},
+    "Judges": {18: 31},
     "1 Kings": {16: 34, 17: 24},
     "2 Kings": {4: 44, 17: 41},
     "Zechariah": {9: 17, 14: 21},
@@ -188,6 +190,7 @@ class Place(Model):
     site: Site
     site_note: Optional[Prose] = None
     visited: bool
+    tribe_id: Optional[Id] = None  # the tribal share of Joshua 13 to 19 the site lies in, filled in by the build
     sources: list[Id] = Field(min_length=1)
 
 
@@ -364,6 +367,56 @@ class Calibration(Model):
         return self
 
 
+class BorderPoint(Model):
+    """A place named in a border list. Some cannot be placed, and carry no position."""
+    name: str
+    lat: Optional[float] = Field(default=None, ge=29.5, le=35.5)
+    lon: Optional[float] = Field(default=None, ge=33.0, le=37.5)
+    site: Site
+    ref: str
+    note: Optional[Prose] = None
+
+    @model_validator(mode="after")
+    def _checked(self):
+        check_reference(self.ref)
+        if (self.lat is None) != (self.lon is None):
+            raise ValueError(f"{self.name}: give both coordinates or neither")
+        return self
+
+
+Corner = Annotated[list[float], Field(min_length=2, max_length=2)]
+
+
+class Territory(Model):
+    """The land of Numbers 34, or one tribe's share in Joshua 13 to 19. Borders are approximate."""
+    id: Id
+    name: str
+    kind: Literal["Land", "Tribe"]
+    refs: list[str] = Field(min_length=1)
+    summary: Prose
+    rings: list[Annotated[list[Corner], Field(min_length=3)]] = Field(min_length=1)
+    holes: list[Annotated[list[Corner], Field(min_length=3)]] = []
+    labels: list[Annotated[list[Corner], Field(min_length=1)]] = []  # one entry per name, each with its spots
+    points: list[BorderPoint] = Field(min_length=1)
+    later: Optional[BorderPoint] = None
+    note: Optional[Prose] = None
+    sources: list[Id] = Field(min_length=1)
+
+    @field_validator("refs")
+    @classmethod
+    def _references_exist(cls, refs: list[str]) -> list[str]:
+        for text in refs:
+            check_reference(text)
+        return refs
+
+    @model_validator(mode="after")
+    def _corners_in_range(self):
+        for corner in [c for r in [*self.rings, *self.holes, *self.labels] for c in r]:
+            if not (29.5 <= corner[0] <= 35.5 and 33.0 <= corner[1] <= 37.5):
+                raise ValueError(f"{self.id}: corner {corner} is outside the map")
+        return self
+
+
 class MethodNote(Model):
     id: Id
     title: str
@@ -383,6 +436,7 @@ class Dataset(Model):
     citations: list[SourceCitation] = Field(min_length=1)
     calibration: list[Calibration] = []
     method: list[MethodNote] = []
+    territories: list[Territory] = []
 
     def reference_report(self) -> dict:
         """Check every id that points at another record. Returns counts and the broken list."""
@@ -399,6 +453,7 @@ class Dataset(Model):
         stops, legs = ids(self.stops, "stop"), ids(self.legs, "leg")
         festivals, differences = ids(self.festivals, "festival"), ids(self.differences, "difference")
         citations = ids(self.citations, "citation")
+        territories = ids(self.territories, "territory")
         ids(self.assumptions, "assumption")
 
         def need(owner: str, field: str, value: Optional[str], pool: set[str]):
@@ -410,6 +465,7 @@ class Dataset(Model):
                 broken.append(f"{owner}.{field} -> {value!r} not found")
 
         for place in self.places:
+            need(place.id, "tribe_id", place.tribe_id, territories)
             for source in place.sources:
                 need(place.id, "sources", source, citations)
         stop_by_id = {stop.id: stop for stop in self.stops}
@@ -464,6 +520,9 @@ class Dataset(Model):
             need(row.id, "from_place_id", row.from_place_id, places)
             need(row.id, "to_place_id", row.to_place_id, places)
             need(row.id, "source", row.source, citations)
+        for territory in self.territories:
+            for source in territory.sources:
+                need(territory.id, "sources", source, citations)
         checked += len(self.stops)
         for position, stop in enumerate(self.stops, start=1):
             if stop.seq != position:

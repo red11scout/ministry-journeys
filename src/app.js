@@ -140,7 +140,7 @@ function bspline(pts) { // closed; stays inside the polygon's corners, so shore 
   for (let i = 0; i < n; i++) d += 'Q' + pt(pts[i]) + ' ' + pt(mid(pts[i], pts[(i + 1) % n]));
   return d + 'Z';
 }
-const COAST = [[33.95, 35.55], [33.8, 35.47], [33.68, 35.42], [33.563, 35.368], [33.5, 35.33], [33.455, 35.29], [33.38, 35.25], [33.33, 35.22], [33.283, 35.205], [33.272, 35.19], [33.262, 35.207], [33.2, 35.19], [33.14, 35.16], [33.094, 35.103], [33.05, 35.1], [32.98, 35.08], [32.928, 35.066], [32.9, 35.075], [32.86, 35.075], [32.83, 35.055], [32.82, 35.02], [32.83, 34.985], [32.835, 34.955], [32.8, 34.955], [32.7, 34.94], [32.615, 34.915], [32.5, 34.89], [32.4, 34.865], [32.33, 34.85], [32.2, 34.81], [32.1, 34.775], [32.055, 34.75], [31.95, 34.7], [31.8, 34.64], [31.67, 34.555], [31.52, 34.43], [31.32, 34.24], [31.1, 34.05]];
+const COAST = [[34.6, 35.97], [34.45, 35.82], [34.3, 35.68], [34.12, 35.64], [33.95, 35.55], [33.8, 35.47], [33.68, 35.42], [33.563, 35.368], [33.5, 35.33], [33.455, 35.29], [33.38, 35.25], [33.33, 35.22], [33.283, 35.205], [33.272, 35.19], [33.262, 35.207], [33.2, 35.19], [33.14, 35.16], [33.094, 35.103], [33.05, 35.1], [32.98, 35.08], [32.928, 35.066], [32.9, 35.075], [32.86, 35.075], [32.83, 35.055], [32.82, 35.02], [32.83, 34.985], [32.835, 34.955], [32.8, 34.955], [32.7, 34.94], [32.615, 34.915], [32.5, 34.89], [32.4, 34.865], [32.33, 34.85], [32.2, 34.81], [32.1, 34.775], [32.055, 34.75], [31.95, 34.7], [31.8, 34.64], [31.67, 34.555], [31.52, 34.43], [31.32, 34.24], [31.22, 34.08], [31.16, 33.92], [31.13, 33.78], [31.1, 33.4]];
 const LAKE = [[32.888, 35.617], [32.879, 35.575], [32.872, 35.549], [32.848, 35.527], [32.825, 35.518], [32.79, 35.543], [32.766, 35.55], [32.718, 35.572], [32.711, 35.571], [32.703, 35.585], [32.707, 35.603], [32.727, 35.622], [32.76, 35.636], [32.783, 35.637], [32.8, 35.642], [32.826, 35.645], [32.84, 35.648], [32.855, 35.647], [32.868, 35.64], [32.88, 35.628]];
 const DEAD = [[31.765, 35.515], [31.76, 35.5], [31.72, 35.47], [31.66, 35.445], [31.6, 35.42], [31.52, 35.4], [31.46, 35.395], [31.38, 35.385], [31.3, 35.375], [31.1, 35.37], [31.1, 35.5], [31.3, 35.545], [31.4, 35.565], [31.5, 35.575], [31.6, 35.58], [31.7, 35.575], [31.74, 35.565], [31.765, 35.55]];
 const HULEH = [[33.1, 35.6], [33.105, 35.625], [33.08, 35.64], [33.05, 35.635], [33.035, 35.615], [33.05, 35.595], [33.08, 35.59]];
@@ -213,10 +213,14 @@ const pinOf = Object.fromEntries(pins.map((pin) => [pin.p.id, pin]));
 const labelItems = [];
 const chevs = [];
 // What the map shows. Each layer is a class on the SVG, and the names of a hidden layer take no room.
-const LAYERS = [['roads', 'Roads'], ['names', 'Place names'], ['towns', 'Other towns of the day'], ['regions', 'Region names'], ['tint', 'Region tint']];
-const layer = Object.fromEntries(LAYERS.map(([id]) => [id, true]));
+const LAYERS = [['roads', 'Roads'], ['names', 'Place names'], ['towns', 'Other towns of the day'], ['regions', 'Region names'], ['tint', 'Region tint'], ['tribes', 'Tribes of Israel']];
+const layer = Object.fromEntries(LAYERS.map(([id]) => [id, id !== 'tribes']));
 try { Object.assign(layer, JSON.parse(store.get('layers') || '{}')); } catch (e) { /* a stored value from an older page: keep the defaults */ }
-const LAYER_OF = { place: () => layer.names, ref: () => layer.towns, region: () => layer.regions, water: () => layer.regions };
+const LAYER_OF = { place: () => layer.names, ref: () => layer.towns, region: () => layer.regions && !layer.tribes, water: () => layer.regions, tribe: () => layer.tribes, border: () => layer.tribes };
+// The tribes of Joshua 13 to 19 and the land of Numbers 34. Neighbors take different tints; the name, not the tint, says which tribe it is.
+const TERR = idx(D.territories), LAND = D.territories.find((t) => t.kind === 'Land'), TRIBES = D.territories.filter((t) => t.kind === 'Tribe');
+const HUE = { asher: 0, naphtali: 1, zebulun: 2, issachar: 0, manasseh: 3, ephraim: 1, benjamin: 2, dan: 0, judah: 1, simeon: 2, reuben: 0, gad: 4 };
+const ringD = (r) => 'M' + ll(r).map(pt).join('L') + 'Z';
 let ctrlBoxes = [];
 
 function shape(culture) {
@@ -226,10 +230,16 @@ function shape(culture) {
   return [s('circle', { class: 'shape', r: 5.1 })];
 }
 function buildMap() {
-  const coast = ll(COAST), land = catmull(coast) + `L260 300L260 -300L${coast[0][0].toFixed(2)} -300Z`;
+  const coast = ll(COAST), land = catmull(coast) + `L${coast[coast.length - 1][0].toFixed(2)} 300L260 300L260 -300L${coast[0][0].toFixed(2)} -300Z`;
   $('#g-land').append(s('path', { class: 'land', d: land }));
   $('#landclip-path').setAttribute('d', land);
   for (const [kind, poly] of ZONES) $('#g-zones').append(s('path', { class: 'zone ' + kind, d: bspline(ll(poly)), fill: kind === 'mixed' ? 'url(#mix)' : null }));
+  for (const t of TRIBES) {
+    t.el = s('path', { class: `tribe t${HUE[t.id]}`, d: [...t.rings, ...t.holes].map(ringD).join(''), 'fill-rule': 'evenodd' });
+    t.el.addEventListener('click', () => { if (performance.now() - lastDrag > 260) openView({ type: 'tribe', id: t.id }); });
+    $('#g-tribes').append(t.el);
+  }
+  $('#g-tribes').append(s('path', { class: 'landline', d: LAND.rings.map(ringD).join('') }));
   $('#g-water').append(
     s('path', { class: 'river', d: catmull(ll(JORDAN)) }), s('path', { class: 'river thin', d: catmull(ll(UPPER)) }),
     s('path', { class: 'river thin', d: catmull(ll(UPPER2)) }), s('path', { class: 'river thin', d: catmull(ll(BANIAS)) }),
@@ -257,6 +267,12 @@ function buildMap() {
     add({ kind: 'ref', dot, x, y, lines: [name], cls: 'lbl ref', size: 10.5, font: '450 10.5px "Libre Franklin"', prio: 100, minK: 5, sides: ['r', 'l', 'tr', 'br', 'tl', 'bl', 't', 'b'] });
   }
   const spotsOf = (spots) => spots.map(([a, b]) => { const [x, y] = xy(a, b); return { x, y }; });
+  for (const t of TRIBES) for (const spots of t.labels) add({ kind: 'tribe', alts: spotsOf(spots), lines: [t.name.toUpperCase()], cls: 'lbl tribe', size: 10, font: '700 10px "Libre Franklin"', track: 1.5, prio: 3100, sides: ['c'] });
+  for (const b of [...LAND.points, TERR.dan.later].filter((q) => q.lat != null)) {
+    const [x, y] = xy(b.lat, b.lon), dot = s('path', { class: 'bpt', d: 'M0-3.6L3.6 0 0 3.6-3.6 0Z' });
+    $('#g-bpts').append(dot);
+    add({ kind: 'border', dot, x, y, lines: [b.name.replace(/^The /, '')], cls: 'lbl bpt', size: 10, font: 'italic 500 10px "Libre Franklin"', prio: 2400, sides: ['r', 'l', 'tr', 'br', 'tl', 'bl', 't', 'b'] });
+  }
   for (const [lines, spots] of REGIONS) add({ kind: 'region', alts: spotsOf(spots), lines, cls: 'lbl region', size: 9.5, font: '650 9.5px "Libre Franklin"', track: 1.62, prio: lines.length > 1 ? 1500 : 3000, maxK: 30, sides: ['c'] });
   for (const [lines, spots, minK, maxK, sides] of WATERS) add({ kind: 'water', alts: spotsOf(spots), lines, cls: 'lbl water' + (sides[0] === 'c' && minK ? ' inlake' : ''), size: 11, font: 'italic 520 11px "Libre Franklin"', prio: 2900, minK, maxK, sides });
   for (let i = 0; i < 4; i++) { const c = s('path', { class: 'chev', d: 'M-3.6-4.2L4.4 0-3.6 4.2Z' }); $('#g-chev').append(c); chevs.push(c); }
@@ -322,7 +338,7 @@ function decide(c = cam) {
   for (const it of labelItems) {
     it.el.classList.toggle('off', !it.show);
     it.el.classList.toggle('cur', it.show && mine(it));
-    if (it.dot) it.dot.style.display = c.k >= it.minK && layer.towns ? '' : 'none';
+    if (it.dot) it.dot.style.display = (!it.minK || c.k >= it.minK) && LAYER_OF[it.kind]() ? '' : 'none';
     if (it.show) it.el.setAttribute('text-anchor', it.anchor);
   }
 }
@@ -376,12 +392,15 @@ function fit(points, o = {}) {
   }
   return c;
 }
+const fitLand = () => fit(LAND.rings[0].map(([a, b]) => xy(a, b)));
+let kLand = 1;
+const kMin = () => (layer.tribes ? Math.min(kAll, kLand) : kAll) * .85;
 const fitAll = () => fit([...pins.map((p) => [p.x, p.y]), xy(31.5, 35.48)]); // every stop, and the head of the Dead Sea
 const AREA = {
   galilee: ['capernaum', 'tabgha', 'gennesaret', 'magdala', 'mount_beatitudes', 'chorazin', 'bethsaida', 'bethsaida_plain', 'gergesa', 'decapolis_shore'], // the lake, where the stops crowd
   jerusalem: ['jerusalem', 'mount_olives', 'gethsemane', 'upper_room', 'caiaphas', 'praetorium', 'golgotha', 'bethany'],
 };
-function clampCam(c) { c.k = clamp(c.k, kAll * .85, 260); c.cx = clamp(c.cx, -62, 78); c.cy = clamp(c.cy, -92, 88); return c; }
+function clampCam(c) { const wide = layer.tribes; c.k = clamp(c.k, kMin(), 260); c.cx = clamp(c.cx, wide ? -95 : -62, wide ? 120 : 78); c.cy = clamp(c.cy, wide ? -140 : -92, wide ? 135 : 88); return c; }
 let camRaf = 0;
 function settle() { svg.classList.toggle('zoomed', cam.k > kAll * 1.12); decide(); position(); }
 function flyTo(target, ms = 720) {
@@ -414,13 +433,15 @@ function setView(mode, user) {
   view.mode = mode;
   if (user) view.pinned = mode !== 'follow';
   $$('#views button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === mode)));
+  if (mode === 'land' && !layer.tribes) { layer.tribes = true; store.set('layers', JSON.stringify(layer)); applyLayers(); }
   if (mode === 'all') flyTo(fitAll());
+  else if (mode === 'land') flyTo(fitLand());
   else if (mode === 'follow') { const i = Math.floor(T.p); flyTo(followTarget(i, T.playing && i < N - 1)); }
   else if (AREA[mode]) flyTo(fit(AREA[mode].map((id) => XY(P[id])), { min: 1 }));
 }
 function customView() { view.mode = 'custom'; view.pinned = true; $$('#views button').forEach((b) => b.setAttribute('aria-pressed', 'false')); }
 function zoomAround(X, Y, k) {
-  k = clamp(k, kAll * .85, 260);
+  k = clamp(k, kMin(), 260);
   const wx = cam.cx + (X - W / 2) / cam.k, wy = cam.cy + (Y - H / 2) / cam.k;
   cam.k = k; cam.cx = wx - (X - W / 2) / k; cam.cy = wy - (Y - H / 2) / k; clampCam(cam);
 }
@@ -497,8 +518,8 @@ function resize(force) {
   if (!r.width || (force !== true && r.width === W && r.height === H)) return;
   W = r.width; H = r.height;
   ctrlBoxes = $$('.mapctl, #scale', mapEl).map((el) => { const b = el.getBoundingClientRect(); return [b.left - r.left - 4, b.top - r.top - 4, b.right - r.left + 4, b.bottom - r.top + 4]; });
-  kAll = fitAll().k;
-  if (view.mode === 'custom') { clampCam(cam); settle(); } else { const keep = view.pinned; cancelAnimationFrame(camRaf); Object.assign(cam, clampCam(view.mode === 'all' ? fitAll() : view.mode === 'follow' ? followTarget(Math.floor(T.p)) : fit(AREA[view.mode].map((id) => XY(P[id])), { min: 1 }))); view.pinned = keep; settle(); }
+  kAll = fitAll().k; kLand = fitLand().k;
+  if (view.mode === 'custom') { clampCam(cam); settle(); } else { const keep = view.pinned; cancelAnimationFrame(camRaf); Object.assign(cam, clampCam(view.mode === 'all' ? fitAll() : view.mode === 'land' ? fitLand() : view.mode === 'follow' ? followTarget(Math.floor(T.p)) : fit(AREA[view.mode].map((id) => XY(P[id])), { min: 1 }))); view.pinned = keep; settle(); }
 }
 
 // ---------------------------------------------------------------- the timeline
@@ -726,13 +747,14 @@ addEventListener('popstate', () => { if (fake) { fake = false; full = false; syn
 // ---------------------------------------------------------------- layers
 function applyLayers() {
   for (const [id] of LAYERS) svg.classList.toggle('no-' + id, !layer[id]);
-  $$('#layers button').forEach((b) => b.setAttribute('aria-pressed', String(layer[b.dataset.layer])));
-  decide(); position();
+  $$('#layers button.lay').forEach((b) => b.setAttribute('aria-pressed', String(layer[b.dataset.layer])));
+  clampCam(cam); decide(); position();
 }
 function buildLayers() {
   $('#layers').append(h('b', null, 'Show'), ...LAYERS.map(([id, name]) => btn({ class: 'lay', 'data-layer': id, 'aria-pressed': 'true', onclick: () => { layer[id] = !layer[id]; store.set('layers', JSON.stringify(layer)); applyLayers(); } }, h('i', { 'aria-hidden': 'true' }), name)));
+  $('#layers').append(btn({ class: 'lay-about', onclick: () => openView({ type: 'land' }) }, 'About the tribal borders', icon('right')));
   for (const [id] of LAYERS) svg.classList.toggle('no-' + id, !layer[id]);
-  $$('#layers button').forEach((b) => b.setAttribute('aria-pressed', String(layer[b.dataset.layer])));
+  $$('#layers button.lay').forEach((b) => b.setAttribute('aria-pressed', String(layer[b.dataset.layer])));
 }
 
 // ---------------------------------------------------------------- a pin's name under the mouse
@@ -988,6 +1010,7 @@ function paintDrawer() {
   $('#d-body').scrollTop = 0;
   $('#d-back').hidden = stack.length < 2;
   drawer.dataset.view = v.type;
+  for (const t of TRIBES) t.el.classList.toggle('sel', v.type === 'tribe' && v.id === t.id);
   paintMatch();
 }
 const openStop = (i) => { stopIntro(); if (Math.round(T.p) !== i || T.playing) seek(i); if (drawer.open && stack.length && stack[stack.length - 1].type === 'stop') { stack[stack.length - 1] = { type: 'stop', i }; paintDrawer(); } else openView({ type: 'stop', i }); };
@@ -995,7 +1018,7 @@ const inspect = (ref) => openView({ type: 'formula', ref });
 $('#d-close').addEventListener('click', closeDrawer);
 $('#d-back').addEventListener('click', () => { stack.pop(); paintDrawer(); });
 drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
-drawer.addEventListener('close', () => { stack.length = 0; drawer.style.transform = ''; });
+drawer.addEventListener('close', () => { for (const t of TRIBES) t.el.classList.remove('sel'); stack.length = 0; drawer.style.transform = ''; });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.open && !$('#tour').open) closeDrawer(); });
 { // drag the sheet down to close it
   let y0 = null;
@@ -1023,7 +1046,37 @@ function profile(leg) {
 }
 const fact = (label, value) => h('div', null, h('dt', null, label), h('dd', null, value));
 const BASIS = { Text: 'A Gospel narrates this move.', Inferred: 'No Gospel narrates this move. The stops on each side imply it.', 'Stand-in': 'A Gospel narrates this move but names no town, only a district or an unnamed village. The pin stands in for it.' };
+const APPROX = 'Every border here is approximate. The lists name towns, springs and brooks, and many can be placed only roughly. The lines follow Aharoni, and Rainey and Notley.';
+const bpoint = (b) => h('li', null, h('b', null, b.name), ` · ${b.site} · `, h('span', { class: 'ref' }, b.ref), b.note && h('small', null, b.note));
 const VIEWS = {
+  tribe({ id }) {
+    const t = TERR[id], here = stops.filter((x) => x.place.tribe_id === id);
+    return {
+      title: t.name,
+      meta: [h('span', null, 'Tribal share'), ...t.refs.map((r) => h('span', { class: 'ref' }, r))],
+      body: [
+        sec(null, h('p', null, t.summary), t.note && h('p', null, t.note)),
+        sec('Named on the border', h('ul', { class: 'bpts' }, t.points.map(bpoint))),
+        t.later && sec('Later', h('ul', { class: 'bpts' }, bpoint(t.later))),
+        here.length > 0 && sec('Stops of the ministry in this land', h('div', { class: 'links' }, here.map((x) => link(x.title, `Stop ${x.seq}, ${x.place.name}`, () => openStop(x.i))))),
+        sec(null, h('p', { class: 'soft' }, APPROX), h('div', { class: 'links' }, link(LAND.name, LAND.refs[0], () => openView({ type: 'land' })))),
+        sec('Sources', cites(t.sources)),
+      ],
+    };
+  },
+  land() {
+    return {
+      title: LAND.name,
+      meta: [h('span', null, 'The whole land'), h('span', { class: 'ref' }, LAND.refs[0])],
+      body: [
+        sec(null, h('p', null, LAND.summary), h('p', null, LAND.note)),
+        sec('Named on the border', h('ul', { class: 'bpts' }, LAND.points.map(bpoint))),
+        sec('The twelve shares', h('div', { class: 'links' }, TRIBES.map((t) => link(t.name, t.refs.join('; '), () => openView({ type: 'tribe', id: t.id }))))),
+        sec(null, h('p', { class: 'soft' }, APPROX)),
+        sec('Sources', cites(LAND.sources)),
+      ],
+    };
+  },
   stop({ i }) {
     const x = stops[i], p = x.place, leg = x.leg, fe = x.festival_id && FE[x.festival_id], L = cols.Legs, G = cols.Segments;
     const road = leg ? sec('The road here',
@@ -1051,7 +1104,7 @@ const VIEWS = {
         sec('Across the Gospels', gospels(x), h('p', null, x.harmony_note), x.difference_ids.length > 0 && h('div', { class: 'links' }, x.difference_ids.map((id) => link(DF[id].title, DF[id].kind, () => openView({ type: 'diff', id }))))),
         fe && sec('The feast', h('div', { class: 'links' }, link(fe.name, `${fe.season}, year ${fe.year}`, () => openView({ type: 'feast', id: fe.id })))),
         sec(p.name, h('p', null, p.culture_note),
-          h('dl', { class: 'facts' }, fact('Region', p.region), fact('Culture', p.culture), fact('Elevation', `${nf(p.elevation_ft)} ft`), fact('Position', `${p.lat.toFixed(3)}° N, ${p.lon.toFixed(3)}° E`), fact('Today', p.modern), fact('Site', p.site)),
+          h('dl', { class: 'facts' }, fact('Region', p.region), p.tribe_id && fact('Tribal share', btn({ class: 'inl', onclick: () => openView({ type: 'tribe', id: p.tribe_id }) }, TERR[p.tribe_id].name)), fact('Culture', p.culture), fact('Elevation', `${nf(p.elevation_ft)} ft`), fact('Position', `${p.lat.toFixed(3)}° N, ${p.lon.toFixed(3)}° E`), fact('Today', p.modern), fact('Site', p.site)),
           p.site_note && h('p', { class: 'soft' }, p.site_note)),
         road,
         sec('Sources', cites([...x.sources, ...p.sources])),
@@ -1284,7 +1337,7 @@ document.fonts.ready.then(() => { measureLabels(); decide(); position(); });
 window.__mj = {
   audit, T, V, cam, view, F, seek, play, pause, openStop, inspect, setAssumption, setFilter, setView, tourStart, closeDrawer,
   totals: () => ({ ...V.totals }), legHours: () => [...V.hours], tourAt: () => tourAt, soFar: () => soFar(T.p), pins, legs,
-  stepBy, stepPhase, setFull, full: () => ({ on: full, fake }), layer, openGoto,
+  stepBy, stepPhase, setFull, full: () => ({ on: full, fake }), layer, openGoto, xy, openTribe: (id) => openView({ type: 'tribe', id }),
   restsOn: (ref) => assumptionsUnder(ref).map((a) => a.id), covered, labels: labelItems,
 };
 // First paint shows the land. Then the engine starts, and the journey is inked over the map.
