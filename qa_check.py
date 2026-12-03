@@ -1005,6 +1005,114 @@ def slow_phone(browser):
     ctx.close()
 
 
+def map_controls(browser):
+    """The controls added to the map: stepping, going to a stop, the layers, full screen and a pin's name under the mouse."""
+    print("map controls")
+    run = "map controls"
+    state = "({p: __mj.T.p, playing: __mj.T.playing, n: document.querySelector('#count-n').textContent, scrub: +document.querySelector('#scrub').value, prev: document.querySelector('#prev').disabled, next: document.querySelector('#next').disabled})"
+
+    ctx, page, noise = open_page(browser, 390, 844, seen=True)
+    page.goto(URL)
+    until(page, READY, 30000)
+    page.evaluate("__mj.seek(10)")
+    page.tap("#next")
+    mid = page.evaluate(state)
+    until(page, "!__mj.T.playing", 15000)
+    after = page.evaluate(state)
+    check(run, "Next walks the road to the next stop and halts there, and the counter and the scrubber agree",
+          mid["playing"] and after["p"] == 11 and after["scrub"] == 11 and after["n"].startswith("12 / 65"), [mid, after])
+    page.tap("#prev")
+    back = page.evaluate(state)
+    page.evaluate("__mj.stepPhase(1)")
+    phase = page.evaluate(state)
+    page.evaluate("__mj.seek(0)")
+    first = page.evaluate(state)
+    page.evaluate("__mj.seek(64)")
+    last = page.evaluate(state)
+    check(run, "Previous jumps back one stop, a phase step lands on a later stop, and the buttons are off at the two ends",
+          back["p"] == 10 and phase["p"] > 10 and first["prev"] and not first["next"] and last["next"] and not last["prev"], [back, phase, first, last])
+
+    page.tap("#count")
+    until(page, "document.querySelector('#goto').open")
+    page.fill("#goto-q", "capernaum")
+    hits = page.evaluate("[...document.querySelectorAll('#goto-list li:not([hidden])')].map((l) => +l.dataset.i)")
+    there = page.evaluate("__mj.pins.find((p) => p.p.id === 'capernaum').stops.map((q) => q.i)")
+    page.fill("#goto-q", "zzqq")
+    none = page.evaluate("!document.querySelector('#goto-none').hidden && !document.querySelector('#goto-list li:not([hidden])')")
+    page.fill("#goto-q", "capernaum")
+    page.keyboard.press("Enter")
+    page.wait_for_timeout(400)
+    went = page.evaluate("({open: document.querySelector('#goto').open, p: __mj.T.p})")
+    check(run, "Go to a stop finds every stop at Capernaum, says when nothing matches, and Enter goes to the first and closes the list",
+          bool(hits) and set(there) <= set(hits) and none and not went["open"] and went["p"] == hits[0], [hits, there, none, went])
+
+    page.tap("#key-btn")
+    page.tap("#layers [data-layer=names]")
+    page.tap("#layers [data-layer=tint]")
+    page.wait_for_timeout(200)
+    lay = page.evaluate("""(() => {
+      const shown = __mj.labels.filter((l) => l.show && l.kind === 'place');
+      return { cls: document.querySelector('#svg').getAttribute('class'), zones: getComputedStyle(document.querySelector('#g-zones')).display,
+               places: shown.map((l) => l.pin.p.id), here: (__mj.pins.find((p) => p.g.classList.contains('here')) || {p: {}}).p.id };
+    })()""")
+    page.reload()
+    until(page, READY, 30000)
+    kept = page.evaluate("({...__mj.layer, cls: document.querySelector('#svg').getAttribute('class')})")
+    check(run, "Layers hide what they name, a hidden name takes no room but the stop in hand keeps its own, and the choice lasts a reload",
+          "no-names" in lay["cls"] and lay["zones"] == "none" and lay["places"] == [lay["here"]] and not kept["names"] and not kept["tint"] and "no-tint" in kept["cls"], [lay, kept])
+    page.evaluate("localStorage.removeItem('mj.layers')")
+    heard = list(noise)
+    ctx.close()
+
+    # Full screen: the browser's own where it is offered, the whole window where it is not, as in iPhone Safari.
+    out = {}
+    for mode in ("browser", "window"):
+        ctx, page, noise = open_page(browser, 390, 844, seen=True)
+        if mode == "window":
+            ctx.add_init_script("delete Element.prototype.requestFullscreen; delete Element.prototype.webkitRequestFullscreen; Object.defineProperty(Document.prototype, 'fullscreenEnabled', { get: () => false });")
+        page.goto(URL)
+        until(page, READY, 30000)
+        before = page.evaluate("document.querySelector('#map').getBoundingClientRect().height")
+        page.tap("#full")
+        until(page, "__mj.full().on")
+        page.wait_for_timeout(300)
+        on = page.evaluate("""(() => { const r = (s) => document.querySelector(s).getBoundingClientRect();
+          return { ...__mj.full(), map: r('#map').height, top: r('.stage').top, bottom: r('.stage').bottom, vh: innerHeight, steps: r('#steprow').bottom <= innerHeight }; })()""")
+        if mode == "window":
+            page.go_back()
+        else:
+            page.keyboard.press("Escape")
+        until(page, "!__mj.full().on")
+        off = page.evaluate("({...__mj.full(), cls: document.documentElement.className, map: document.querySelector('#map').getBoundingClientRect().height})")
+        out[mode] = {"before": before, "on": on, "off": off}
+        heard += noise
+        ctx.close()
+
+    def filled(o, fake):
+        return (o["on"]["fake"] == fake and o["on"]["map"] > o["before"] * 1.25 and o["on"]["top"] <= 1 and o["on"]["bottom"] >= o["on"]["vh"] - 1
+                and o["on"]["steps"] and o["off"]["cls"] == "" and abs(o["off"]["map"] - o["before"]) < 2)
+    check(run, "Full screen gives the map, the scrubber and the step buttons the whole screen and Esc leaves; where the browser has none, the map fills the window and Back leaves",
+          filled(out["browser"], False) and filled(out["window"], True), out)
+
+    ctx, page, noise = open_page(browser, 1440, 900, seen=True)
+    page.goto(URL)
+    until(page, READY, 30000)
+    page.evaluate("__mj.setView('all', true)")
+    page.wait_for_timeout(900)
+    at = page.evaluate("(() => { const p = __mj.pins.find((q) => q.p.id === 'jericho'); const r = p.g.querySelector('.hit').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()")
+    page.mouse.move(*at)
+    page.wait_for_timeout(250)
+    tip = page.evaluate("({hidden: document.querySelector('#pintip').hidden, text: document.querySelector('#pintip').textContent})")
+    page.mouse.move(5, 5)
+    page.wait_for_timeout(150)
+    gone = page.evaluate("document.querySelector('#pintip').hidden")
+    check(run, "On a desktop the mouse over a pin names the place and its stops, and the name goes when the mouse leaves",
+          not tip["hidden"] and tip["text"].startswith("Jericho") and "stop" in tip["text"] and gone, [tip, gone])
+    heard += noise
+    check(run, "no console errors, warnings or page errors while using the controls", not heard, heard[:6])
+    ctx.close()
+
+
 def license_notice(browser):
     print("license")
     ctx, page, _ = open_page(browser, 390, 844, seen=True)
@@ -1073,6 +1181,7 @@ def main() -> int:
             guarded(f"{w}x{h} map", map_sweep, browser, w, h)
         guarded("deep", deep, browser)
         guarded("slow phone", slow_phone, browser)
+        guarded("map controls", map_controls, browser)
         guarded("license", license_notice, browser)
         version = browser.version
         browser.close()
