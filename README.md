@@ -18,7 +18,7 @@ Live: https://ministry-journeys.vercel.app
 | `build_html.py` | Joins `src/`, the data, the fonts, the engine and the third-party notices into `index.html`. |
 | `verify_hf.mjs` | Runs the workbook in HyperFormula under Node during the build. |
 | `voice.py` | The copy rules as a lint. The build and the QA gate both run it. |
-| `qa_check.py` | The headless QA gate: 315 checks in Chrome at 390x844 and 1440x900, light and dark. |
+| `qa_check.py` | The headless QA gate: 328 checks in Chrome at 390x844 and 1440x900, light and dark. |
 | `publish_db.py` | Loads the dataset into Neon Postgres and adds the totals up again in SQL. |
 | `audit_ai.py` | An optional review of the dataset by Claude through the API. It advises and changes nothing. |
 | `REPORT.md` | The sign-off on the review of the first build (Phase 2), the second read and the publication of the source: what was caught and fixed, what stays open or unverified, and the gate numbers. |
@@ -121,13 +121,15 @@ This script has not yet run against the API, because the project has no key. The
 
 ## Deploy
 
+Since 3 December 2026 the Vercel project is linked to this repository. A pull request gets a preview deploy, behind Vercel's login. A merge to `main` deploys production. To deploy by hand instead, run:
+
 ```bash
 vercel deploy --prod
 ```
 
 `.vercelignore` lets six files through: `index.html`, `ministry_data.json`, `verification_report.json`, `LICENSE.txt`, `THIRD-PARTY-NOTICES.txt` and `vercel.json`. `vercel.json` sets a Content Security Policy under which the page can load nothing from the network.
 
-The page links to this repository as its source, and its footer says that the source of the build is the newest tag whose name starts with `live-`. In a fresh clone, link the folder to the Vercel project first with `vercel link`. Deploy from a clean checkout of a commit on `main`. Then tag that commit with the date in US Eastern time, as in `live-2026-11-29`, and push the tag. For a second deploy on one day, add a letter, as in `live-2026-11-29b`. Tag every deploy, and keep every `live` tag. A rollback gets a new tag on the commit it restores. The first tag is `live-2026-11-29`, and earlier deploys carry none. `main` can sit ahead of the newest `live-` tag when a commit changes no file the site serves. The tag still names the commit the page was built from.
+The page links to this repository as its source, and its footer says that the source of the build is the newest tag whose name starts with `live-`. For a deploy by hand in a fresh clone, link the folder to the Vercel project first with `vercel link`, and deploy from a clean checkout of a commit on `main`. After every deploy, tag that commit with the date in US Eastern time, as in `live-2026-11-29`, and push the tag. For a second deploy on one day, add a letter, as in `live-2026-11-29b`. Tag every deploy, and keep every `live` tag. A rollback gets a new tag on the commit it restores. The first tag is `live-2026-11-29`, and earlier deploys carry none. `main` can sit ahead of the newest `live-` tag when a commit changes no file the site serves. The tag still names the commit the page was built from.
 
 ## Corrections
 
