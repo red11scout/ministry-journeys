@@ -2,10 +2,10 @@
  "summary": {
   "passed": true,
   "target": "https://ministry-journeys.vercel.app/",
-  "checks": 315,
+  "checks": 322,
   "failed": 0,
-  "browser": "Chrome 158.0.8127.37",
-  "seconds": 175.8,
+  "browser": "Chrome 158.0.8127.91",
+  "seconds": 197.1,
   "viewports": [
    "390x844",
    "1440x900"
@@ -47,6 +47,10 @@
     "passed": 1,
     "failed": 0
    },
+   "map controls": {
+    "passed": 7,
+    "failed": 0
+   },
    "license": {
     "passed": 4,
     "failed": 0
@@ -59,41 +63,41 @@
  },
  "facts": {
   "390x844 light": {
-   "journey_drawn_ms": 3220,
-   "engine_ms": 85,
+   "journey_drawn_ms": 3226,
+   "engine_ms": 90,
    "cells": 2785,
    "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
    "input_cells_shown": 412
   },
   "390x844 dark": {
-   "journey_drawn_ms": 3262,
-   "engine_ms": 86,
+   "journey_drawn_ms": 3043,
+   "engine_ms": 94,
    "cells": 2785,
    "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
    "input_cells_shown": 412
   },
   "390x844 map": {
    "all": "17 pins shown, 17 stacked, 27 names, nearest pins 14 px apart",
-   "galilee": "10 pins shown, 4 stacked, 13 names, nearest pins 22 px apart",
+   "galilee": "10 pins shown, 4 stacked, 12 names, nearest pins 22 px apart",
    "jerusalem": "8 pins shown, 0 stacked, 9 names, nearest pins 30 px apart"
   },
   "1440x900 light": {
-   "journey_drawn_ms": 3157,
-   "engine_ms": 85,
+   "journey_drawn_ms": 3089,
+   "engine_ms": 90,
    "cells": 2785,
    "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
    "input_cells_shown": 412
   },
   "1440x900 dark": {
-   "journey_drawn_ms": 3188,
-   "engine_ms": 84,
+   "journey_drawn_ms": 3063,
+   "engine_ms": 90,
    "cells": 2785,
    "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
    "input_cells_shown": 412
   },
   "1440x900 map": {
-   "all": "19 pins shown, 15 stacked, 29 names, nearest pins 12 px apart",
-   "galilee": "10 pins shown, 1 stacked, 12 names, nearest pins 41 px apart",
+   "all": "18 pins shown, 16 stacked, 29 names, nearest pins 15 px apart",
+   "galilee": "10 pins shown, 1 stacked, 12 names, nearest pins 36 px apart",
    "jerusalem": "8 pins shown, 0 stacked, 9 names, nearest pins 32 px apart"
   },
   "deep": {
@@ -103,13 +107,13 @@
    "longest_shore_stretch_of_a_boat_leg_mi": 0.8
   },
   "slow phone": {
-   "drawn": 3788,
-   "paint": 312,
-   "engine": 521
+   "drawn": 4076,
+   "paint": 236,
+   "engine": 652
   },
   "copy": {
-   "rendered_blocks": 385,
-   "words_rendered": 43968
+   "rendered_blocks": 392,
+   "words_rendered": 44013
   }
  },
  "results": [
@@ -481,13 +485,13 @@
   },
   {
    "run": "390x844 light",
-   "check": "no control lies under another on the page (255 controls)",
+   "check": "no control lies under another on the page (258 controls)",
    "ok": true,
    "detail": ""
   },
   {
    "run": "390x844 light",
-   "check": "every touch target is at least 44 by 44 px on the page (255 measured)",
+   "check": "every touch target is at least 44 by 44 px on the page (258 measured)",
    "ok": true,
    "detail": ""
   },
@@ -499,7 +503,7 @@
   },
   {
    "run": "390x844 light",
-   "check": "no broken SVG among 629 elements",
+   "check": "no broken SVG among 668 elements",
    "ok": true,
    "detail": ""
   },
@@ -895,13 +899,13 @@
   },
   {
    "run": "390x844 dark",
-   "check": "no control lies under another on the page (255 controls)",
+   "check": "no control lies under another on the page (258 controls)",
    "ok": true,
    "detail": ""
   },
   {
    "run": "390x844 dark",
-   "check": "every touch target is at least 44 by 44 px on the page (255 measured)",
+   "check": "every touch target is at least 44 by 44 px on the page (258 measured)",
    "ok": true,
    "detail": ""
   },
@@ -913,7 +917,7 @@
   },
   {
    "run": "390x844 dark",
-   "check": "no broken SVG among 629 elements",
+   "check": "no broken SVG among 668 elements",
    "ok": true,
    "detail": ""
   },
@@ -967,7 +971,7 @@
   },
   {
    "run": "390x844 map",
-   "check": "galilee view: no name overlaps another name, a pin or a control (13 names, 10 pins)",
+   "check": "galilee view: no name overlaps another name, a pin or a control (12 names, 10 pins)",
    "ok": true,
    "detail": ""
   },
@@ -1375,7 +1379,7 @@
   },
   {
    "run": "1440x900 light",
-   "check": "no control lies under another on the page (259 controls)",
+   "check": "no control lies under another on the page (262 controls)",
    "ok": true,
    "detail": ""
   },
@@ -1387,7 +1391,7 @@
   },
   {
    "run": "1440x900 light",
-   "check": "no broken SVG among 627 elements",
+   "check": "no broken SVG among 666 elements",
    "ok": true,
    "detail": ""
   },
@@ -1783,7 +1787,7 @@
   },
   {
    "run": "1440x900 dark",
-   "check": "no control lies under another on the page (259 controls)",
+   "check": "no control lies under another on the page (262 controls)",
    "ok": true,
    "detail": ""
   },
@@ -1795,7 +1799,7 @@
   },
   {
    "run": "1440x900 dark",
-   "check": "no broken SVG among 627 elements",
+   "check": "no broken SVG among 666 elements",
    "ok": true,
    "detail": ""
   },
@@ -1837,7 +1841,7 @@
   },
   {
    "run": "1440x900 map",
-   "check": "all view: no name overlaps another name, a pin or a control (29 names, 19 pins)",
+   "check": "all view: no name overlaps another name, a pin or a control (29 names, 18 pins)",
    "ok": true,
    "detail": ""
   },
@@ -1974,6 +1978,48 @@
    "detail": ""
   },
   {
+   "run": "map controls",
+   "check": "Next walks the road to the next stop and halts there, and the counter and the scrubber agree",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "map controls",
+   "check": "Previous jumps back one stop, a phase step lands on a later stop, and the buttons are off at the two ends",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "map controls",
+   "check": "Go to a stop finds every stop at Capernaum, says when nothing matches, and Enter goes to the first and closes the list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "map controls",
+   "check": "Layers hide what they name, a hidden name takes no room but the stop in hand keeps its own, and the choice lasts a reload",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "map controls",
+   "check": "Full screen gives the map, the scrubber and the step buttons the whole screen and Esc leaves; where the browser has none, the map fills the window and Back leaves",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "map controls",
+   "check": "On a desktop the mouse over a pin names the place and its stops, and the name goes when the mouse leaves",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "map controls",
+   "check": "no console errors, warnings or page errors while using the controls",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "run": "license",
    "check": "the footer gives the copyright line, the license, the lack of warranty and the tag that holds the build, and it links to the license, the notices, the source and the engine's source",
    "ok": true,
@@ -1999,7 +2045,7 @@
   },
   {
    "run": "copy",
-   "check": "every string the page shows, every line of its source and every string in the dataset keeps the house voice (385 rendered blocks)",
+   "check": "every string the page shows, every line of its source and every string in the dataset keeps the house voice (392 rendered blocks)",
    "ok": true,
    "detail": ""
   }

@@ -35,6 +35,7 @@ import schema
 from source.notes import ASSUMPTIONS, CALIBRATION, CITATIONS, DIFFERENCES, FESTIVALS, METHOD
 from source.places import PLACES
 from source.stops import PHASES, STOPS
+from source.tribes import TERRITORIES
 from voice import lint
 
 ROOT = Path(__file__).parent
@@ -523,10 +524,28 @@ def same(a, b) -> bool:
 
 # --- Step 4: assemble, validate, verify, write ---------------------------------
 
+def inside(lat: float, lon: float, ring: list) -> bool:
+    """Ray casting: does the point fall inside the ring of (lat, lon) corners?"""
+    hit = False
+    for (a_lat, a_lon), (b_lat, b_lon) in zip(ring, ring[1:] + ring[:1]):
+        if (a_lat > lat) != (b_lat > lat) and lon < a_lon + (lat - a_lat) * (b_lon - a_lon) / (b_lat - a_lat):
+            hit = not hit
+    return hit
+
+
+def tribe_of(lat: float, lon: float):
+    """The tribal share a site lies in, or None. A hole (Simeon inside Judah) belongs to the tribe that fills it."""
+    for t in TERRITORIES:
+        if t["kind"] == "Tribe" and any(inside(lat, lon, r) for r in t["rings"]) and \
+                not any(inside(lat, lon, r) for r in t["holes"]):
+            return t["id"]
+    return None
+
+
 def assemble(stops, legs, d, book):
     seg, leg, cal = d["seg"], d["leg"], d["cal"]
     visited = d["place"]["visited"]
-    places = [dict(p, visited=bool(visited[p["id"]])) for p in PLACES]
+    places = [dict(p, visited=bool(visited[p["id"]]), tribe_id=tribe_of(p["lat"], p["lon"])) for p in PLACES]
     out_legs = []
     seg_rows = {key: row for row, key in enumerate(zip(seg["leg_id"], seg["seq"]), start=2)}
     for row, (raw, g) in enumerate(zip(legs, leg.itertuples()), start=2):
@@ -549,7 +568,7 @@ def assemble(stops, legs, d, book):
                         row=row) for row, (raw, c) in enumerate(zip(CALIBRATION, cal.itertuples()), start=2)]
     return dict(phases=PHASES, places=places, stops=stops, legs=out_legs, festivals=festivals,
                 differences=differences, assumptions=assumptions, citations=CITATIONS, calibration=calibration,
-                method=METHOD)
+                method=METHOD, territories=TERRITORIES)
 
 
 def count_references(dataset: schema.Dataset) -> int:
@@ -590,7 +609,7 @@ def prose(data: dict):
                 yield from walk(item, f"{path}[{index}]")
 
     for section in ("phases", "places", "stops", "legs", "festivals", "differences", "assumptions", "calibration",
-                    "method", "kpis"):
+                    "method", "kpis", "territories"):
         yield from walk(data[section], section)
     for citation in data["citations"]:
         yield f"citations.{citation['id']}.supports", citation["supports"]
@@ -598,7 +617,7 @@ def prose(data: dict):
 
 def cited_ids(data: dict) -> set[str]:
     used = {row["source"] for row in data["calibration"]} | {ENGINE_CITATION}
-    for section in ("places", "stops", "festivals", "differences", "assumptions"):
+    for section in ("places", "stops", "festivals", "differences", "assumptions", "territories"):
         for row in data[section]:
             used.update(row.get("sources", []))
     return used
@@ -729,7 +748,7 @@ def main() -> int:
         schema=dict(errors=schema_errors,
                     records={key: len(data[key]) for key in ("phases", "places", "stops", "legs", "festivals",
                                                              "differences", "assumptions", "citations",
-                                                             "calibration", "method")},
+                                                             "calibration", "method", "territories")},
                     segments=len(d["seg"])),
         references=reference_report,
         scripture=dict(references_checked=references_checked,
@@ -772,4 +791,6 @@ if __name__ == "__main__":
     assert xl_round(2.5, 0) == 3 and xl_round(-2.5, 0) == -3 and xl_round(1.005, 2) == 1.0
     assert xl_round(0.125, 2) == 0.13 and xl_round(17.449999999999996, 1) == 17.4
     assert letters(0) == "A" and letters(25) == "Z" and letters(26) == "AA"
+    assert inside(1, 1, [[0, 0], [0, 2], [2, 2], [2, 0]]) and not inside(3, 1, [[0, 0], [0, 2], [2, 2], [2, 0]])
+    assert tribe_of(31.245, 34.84) == "simeon" and tribe_of(32.7019, 35.2972) == "zebulun"  # Beersheba, Nazareth
     sys.exit(main())

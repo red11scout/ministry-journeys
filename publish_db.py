@@ -22,7 +22,7 @@ from psycopg.types.json import Jsonb
 ROOT = Path(__file__).parent
 SCHEMA = "ministry"
 TABLES = ("phases", "places", "stops", "legs", "festivals", "differences", "assumptions", "calibration", "method",
-          "kpis", "citations")
+          "kpis", "citations", "territories")
 PG_TYPE = {bool: "boolean", int: "integer", float: "double precision", str: "text"}
 
 

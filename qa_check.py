@@ -1113,6 +1113,75 @@ def map_controls(browser):
     ctx.close()
 
 
+def tribes(browser):
+    """The land of Numbers 34 and the tribal shares of Joshua 13 to 19: the Land view, a tribe's card, and the stop card's tribe."""
+    print("tribes")
+    run = "tribes"
+    ctx, page, noise = open_page(browser, 390, 844, seen=True)
+    page.goto(URL)
+    until(page, READY, 30000)
+    off = page.evaluate("({tribes: __mj.layer.tribes, cls: document.querySelector('#svg').getAttribute('class'), zones: getComputedStyle(document.querySelector('#g-zones')).display})")
+    page.tap("#views [data-view=land]")
+    page.wait_for_timeout(1300)
+    land = page.evaluate("""(() => {
+      const m = document.querySelector('#map').getBoundingClientRect(), r = document.querySelector('.landline').getBoundingClientRect();
+      const shown = __mj.labels.filter((l) => l.show);
+      return { tribes: __mj.layer.tribes, mode: __mj.view.mode, inside: r.left >= m.left - 2 && r.right <= m.right + 2 && r.top >= m.top - 2 && r.bottom <= m.bottom + 2,
+               shares: document.querySelectorAll('#g-tribes .tribe').length, zones: getComputedStyle(document.querySelector('#g-zones')).display,
+               regions: shown.filter((l) => l.kind === 'region').length, names: shown.filter((l) => l.kind === 'tribe').length };
+    })()""")
+    check(run, "The tribes are off at first; the Land view turns them on, frames the whole border of Numbers 34, draws the twelve shares and hides the tint and names of the Gospel regions",
+          not off["tribes"] and "no-tribes" in off["cls"] and off["zones"] != "none" and land["tribes"] and land["mode"] == "land" and land["inside"]
+          and land["shares"] == 12 and land["zones"] == "none" and land["regions"] == 0 and land["names"] >= 4, [off, land])
+
+    page.evaluate("__mj.openTribe('judah')")
+    page.wait_for_timeout(500)
+    card = page.evaluate("""({ open: document.querySelector('#drawer').open, title: document.querySelector('#d-title').textContent,
+      refs: [...document.querySelectorAll('#d-meta .ref')].map((e) => e.textContent), points: document.querySelectorAll('#d-body .bpts li').length,
+      body: document.querySelector('#d-body').textContent, sel: [...document.querySelectorAll('#g-tribes .tribe.sel')].length })""")
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(400)
+    cleared = page.evaluate("document.querySelectorAll('#g-tribes .tribe.sel').length")
+    check(run, "A tribe's card gives its passage, the towns named on its border with a certainty grade, the note that borders are approximate, and lights the share until it closes",
+          card["open"] and card["title"] == "Judah" and card["refs"] == ["Joshua 15:1-12"] and card["points"] >= 5 and "approximate" in card["body"]
+          and "Probable" in card["body"] and card["sel"] == 1 and cleared == 0, [card, cleared])
+
+    # A real tap on a share, in the Negev where no pin sits.
+    spot = page.evaluate("(() => { const [x, y] = __mj.xy(30.95, 34.75), m = document.querySelector('#map').getBoundingClientRect(), c = __mj.cam; return [m.left + m.width / 2 + (x - c.cx) * c.k, m.top + m.height / 2 + (y - c.cy) * c.k]; })()")
+    page.mouse.click(*spot)
+    page.wait_for_timeout(500)
+    tapped = page.evaluate("({ open: document.querySelector('#drawer').open, title: document.querySelector('#d-title').textContent })")
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(300)
+    check(run, "A tap on a share opens that tribe's card", tapped["open"] and tapped["title"] == "Judah", tapped)
+
+    cap = page.evaluate("__mj.pins.find((p) => p.p.id === 'capernaum').stops[0].i")
+    page.evaluate(f"__mj.openStop({cap})")
+    page.wait_for_timeout(500)
+    fact = page.evaluate("(() => { const dt = [...document.querySelectorAll('#d-body dt')].find((e) => e.textContent === 'Tribal share'); return dt ? dt.nextElementSibling.textContent : null; })()")
+    page.evaluate("[...document.querySelectorAll('#d-body dt')].find((e) => e.textContent === 'Tribal share').nextElementSibling.querySelector('button').click()")
+    page.wait_for_timeout(400)
+    went = page.evaluate("({ title: document.querySelector('#d-title').textContent, back: !document.querySelector('#d-back').hidden, stop: [...document.querySelectorAll('#d-body .link small')].some((e) => e.textContent.includes('Capernaum')) })")
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(300)
+    check(run, "A stop's card names the tribe whose land it lay in, and the name opens that tribe, which lists the stop again",
+          fact == "Naphtali" and went["title"] == "Naphtali" and went["back"] and went["stop"], [fact, went])
+
+    page.evaluate("__mj.setView('all', true)")
+    page.tap("#key-btn")
+    page.tap("#layers [data-layer=tribes]")
+    page.wait_for_timeout(300)
+    back = page.evaluate("({ zones: getComputedStyle(document.querySelector('#g-zones')).display, tribes: getComputedStyle(document.querySelector('#g-tribes')).display, regions: __mj.labels.filter((l) => l.show && l.kind === 'region').length })")
+    page.reload()
+    until(page, READY, 30000)
+    kept = page.evaluate("__mj.layer.tribes")
+    check(run, "Turning the tribes off brings back the Gospel regions, and the choice lasts a reload",
+          back["zones"] != "none" and back["tribes"] == "none" and back["regions"] > 0 and kept is False, [back, kept])
+    page.evaluate("localStorage.removeItem('mj.layers')")
+    check(run, "no console errors, warnings or page errors with the tribes on the map", not noise, noise[:6])
+    ctx.close()
+
+
 def license_notice(browser):
     print("license")
     ctx, page, _ = open_page(browser, 390, 844, seen=True)
@@ -1182,6 +1251,7 @@ def main() -> int:
         guarded("deep", deep, browser)
         guarded("slow phone", slow_phone, browser)
         guarded("map controls", map_controls, browser)
+        guarded("tribes", tribes, browser)
         guarded("license", license_notice, browser)
         version = browser.version
         browser.close()

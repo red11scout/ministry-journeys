@@ -487,3 +487,25 @@ dialog.tour .btn { min-width: 76px; justify-content: center; }
 @media (forced-colors: active) {
   .leg.done, .hi { stroke: CanvasText; } .track .bands i, .bar .rail i { forced-color-adjust: none; }
 }
+
+/* The tribes of Joshua 13 to 19 and the land of Numbers 34. Five muted tints, so no two neighbors share one. */
+:root { --t0: #b07d2b; --t1: #8a5fb0; --t2: #3f8f8c; --t3: #b45f6b; --t4: #6f8a2e; --tribe: .15; }
+:root[data-theme="dark"] { --t0: #d29a3e; --t1: #a77fd0; --t2: #4fb0ac; --t3: #d27b88; --t4: #93b045; --tribe: .26; }
+svg.no-tribes #g-tribes, svg.no-tribes #g-bpts, svg:not(.no-tribes) #g-zones { display: none; }
+.tribe { fill-opacity: var(--tribe); stroke: var(--ink-3); stroke-opacity: .7; stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; cursor: pointer; transition: fill-opacity .2s; }
+.tribe.t0 { fill: var(--t0); } .tribe.t1 { fill: var(--t1); } .tribe.t2 { fill: var(--t2); } .tribe.t3 { fill: var(--t3); } .tribe.t4 { fill: var(--t4); }
+.tribe:hover { fill-opacity: calc(var(--tribe) + .08); }
+.tribe.sel { fill-opacity: calc(var(--tribe) + .18); stroke: var(--ink); stroke-opacity: 1; stroke-width: 2; }
+.landline { fill: none; stroke: var(--gold-ink); stroke-width: 2.4; stroke-dasharray: 7 4; vector-effect: non-scaling-stroke; stroke-linejoin: round; pointer-events: none; }
+.lbl.tribe { font: 700 10px var(--font); letter-spacing: .15em; fill: var(--ink-2); }
+.lbl.bpt { font: italic 500 10px var(--font); fill: var(--gold-ink); }
+.bpt { fill: var(--gold-ink); stroke: var(--land); stroke-width: 1.2; pointer-events: none; }
+.lay-about { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 36px; margin: 2px -6px 0; padding: 0 6px; border-radius: 8px; font: 560 13px/1.2 var(--font); color: var(--ink-2); text-align: left; }
+@media (max-width: 420px) { .seg button { padding: 0 7px; font-size: 12.5px; } }
+.lay-about:hover { background: var(--panel); }
+.lay-about .i { width: 14px; height: 14px; }
+.facts dd .inl, .inl { min-height: 44px; display: inline-flex; align-items: center; font: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); text-align: left; }
+.bpts { display: grid; gap: 10px; }
+.bpts li { line-height: 1.45; }
+.bpts .ref { padding: 3px 6px; font-size: 12px; }
+.bpts small { display: block; color: var(--ink-3); font-size: 13px; margin-top: 2px; }

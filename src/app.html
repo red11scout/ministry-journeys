@@ -73,8 +73,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           <clipPath id="landclip"><path id="landclip-path"/></clipPath>
           <pattern id="mix" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="3.5" height="7" fill="var(--jewish)"/><rect x="3.5" width="3.5" height="7" fill="var(--gentile)"/></pattern>
         </defs>
-        <g id="geo"><g id="g-land"></g><g id="g-zones" clip-path="url(#landclip)"></g><g id="g-water"></g><g id="g-detail"></g><g id="g-legs"></g><path id="hi-feast" class="hi-feast"/><path id="hi" class="hi"/></g>
-        <g id="g-refs"></g><g id="g-labels"></g><g id="g-pins"></g><g id="g-chev"></g>
+        <g id="geo"><g id="g-land"></g><g id="g-zones" clip-path="url(#landclip)"></g><g id="g-tribes" clip-path="url(#landclip)"></g><g id="g-water"></g><g id="g-detail"></g><g id="g-legs"></g><path id="hi-feast" class="hi-feast"/><path id="hi" class="hi"/></g>
+        <g id="g-refs"></g><g id="g-bpts"></g><g id="g-labels"></g><g id="g-pins"></g><g id="g-chev"></g>
         <g id="me" class="me"><circle class="halo" r="13"/><path d="M0-13.5L4.6-7 -4.6-7z"/><circle class="body" r="6.5"/></g>
       </svg>
       <div class="scale" id="scale" aria-hidden="true"><span></span><i></i></div>
@@ -98,6 +98,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         <button type="button" data-view="all" aria-pressed="true">All</button>
         <button type="button" data-view="galilee" aria-pressed="false">Galilee</button>
         <button type="button" data-view="jerusalem" aria-pressed="false">Jerusalem</button>
+        <button type="button" data-view="land" aria-pressed="false">Land</button>
       </div></div>
       <div class="mapctl zoom">
         <button type="button" id="zoom-in" aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button>

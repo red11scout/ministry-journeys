@@ -2,10 +2,10 @@
  "summary": {
   "passed": true,
   "target": "index.html",
-  "checks": 322,
+  "checks": 328,
   "failed": 0,
   "browser": "Chrome 158.0.8127.91",
-  "seconds": 192.3,
+  "seconds": 203.7,
   "viewports": [
    "390x844",
    "1440x900"
@@ -51,6 +51,10 @@
     "passed": 7,
     "failed": 0
    },
+   "tribes": {
+    "passed": 6,
+    "failed": 0
+   },
    "license": {
     "passed": 4,
     "failed": 0
@@ -63,15 +67,15 @@
  },
  "facts": {
   "390x844 light": {
-   "journey_drawn_ms": 2919,
-   "engine_ms": 90,
+   "journey_drawn_ms": 2921,
+   "engine_ms": 89,
    "cells": 2785,
    "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
    "input_cells_shown": 412
   },
   "390x844 dark": {
-   "journey_drawn_ms": 2932,
-   "engine_ms": 88,
+   "journey_drawn_ms": 2928,
+   "engine_ms": 94,
    "cells": 2785,
    "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
    "input_cells_shown": 412
@@ -82,15 +86,15 @@
    "jerusalem": "8 pins shown, 0 stacked, 9 names, nearest pins 30 px apart"
   },
   "1440x900 light": {
-   "journey_drawn_ms": 2926,
-   "engine_ms": 88,
+   "journey_drawn_ms": 2952,
+   "engine_ms": 92,
    "cells": 2785,
    "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
    "input_cells_shown": 412
   },
   "1440x900 dark": {
-   "journey_drawn_ms": 2915,
-   "engine_ms": 90,
+   "journey_drawn_ms": 2913,
+   "engine_ms": 89,
    "cells": 2785,
    "frames": "median 16.7 ms, worst 17 ms, 0 of 89 over 34 ms",
    "input_cells_shown": 412
@@ -107,13 +111,13 @@
    "longest_shore_stretch_of_a_boat_leg_mi": 0.8
   },
   "slow phone": {
-   "drawn": 3872,
-   "paint": 144,
-   "engine": 599
+   "drawn": 3843,
+   "paint": 140,
+   "engine": 552
   },
   "copy": {
    "rendered_blocks": 392,
-   "words_rendered": 44013
+   "words_rendered": 44348
   }
  },
  "results": [
@@ -389,13 +393,13 @@
   },
   {
    "run": "390x844 light",
-   "check": "no control lies under another in the stop drawer (16 controls)",
+   "check": "no control lies under another in the stop drawer (17 controls)",
    "ok": true,
    "detail": ""
   },
   {
    "run": "390x844 light",
-   "check": "every touch target is at least 44 by 44 px in the stop drawer (16 measured)",
+   "check": "every touch target is at least 44 by 44 px in the stop drawer (17 measured)",
    "ok": true,
    "detail": ""
   },
@@ -485,13 +489,13 @@
   },
   {
    "run": "390x844 light",
-   "check": "no control lies under another on the page (258 controls)",
+   "check": "no control lies under another on the page (259 controls)",
    "ok": true,
    "detail": ""
   },
   {
    "run": "390x844 light",
-   "check": "every touch target is at least 44 by 44 px on the page (258 measured)",
+   "check": "every touch target is at least 44 by 44 px on the page (259 measured)",
    "ok": true,
    "detail": ""
   },
@@ -503,7 +507,7 @@
   },
   {
    "run": "390x844 light",
-   "check": "no broken SVG among 668 elements",
+   "check": "no broken SVG among 750 elements",
    "ok": true,
    "detail": ""
   },
@@ -803,13 +807,13 @@
   },
   {
    "run": "390x844 dark",
-   "check": "no control lies under another in the stop drawer (16 controls)",
+   "check": "no control lies under another in the stop drawer (17 controls)",
    "ok": true,
    "detail": ""
   },
   {
    "run": "390x844 dark",
-   "check": "every touch target is at least 44 by 44 px in the stop drawer (16 measured)",
+   "check": "every touch target is at least 44 by 44 px in the stop drawer (17 measured)",
    "ok": true,
    "detail": ""
   },
@@ -899,13 +903,13 @@
   },
   {
    "run": "390x844 dark",
-   "check": "no control lies under another on the page (258 controls)",
+   "check": "no control lies under another on the page (259 controls)",
    "ok": true,
    "detail": ""
   },
   {
    "run": "390x844 dark",
-   "check": "every touch target is at least 44 by 44 px on the page (258 measured)",
+   "check": "every touch target is at least 44 by 44 px on the page (259 measured)",
    "ok": true,
    "detail": ""
   },
@@ -917,7 +921,7 @@
   },
   {
    "run": "390x844 dark",
-   "check": "no broken SVG among 668 elements",
+   "check": "no broken SVG among 750 elements",
    "ok": true,
    "detail": ""
   },
@@ -1283,7 +1287,7 @@
   },
   {
    "run": "1440x900 light",
-   "check": "no control lies under another in the stop drawer (15 controls)",
+   "check": "no control lies under another in the stop drawer (16 controls)",
    "ok": true,
    "detail": ""
   },
@@ -1379,7 +1383,7 @@
   },
   {
    "run": "1440x900 light",
-   "check": "no control lies under another on the page (262 controls)",
+   "check": "no control lies under another on the page (263 controls)",
    "ok": true,
    "detail": ""
   },
@@ -1391,7 +1395,7 @@
   },
   {
    "run": "1440x900 light",
-   "check": "no broken SVG among 666 elements",
+   "check": "no broken SVG among 748 elements",
    "ok": true,
    "detail": ""
   },
@@ -1691,7 +1695,7 @@
   },
   {
    "run": "1440x900 dark",
-   "check": "no control lies under another in the stop drawer (15 controls)",
+   "check": "no control lies under another in the stop drawer (16 controls)",
    "ok": true,
    "detail": ""
   },
@@ -1787,7 +1791,7 @@
   },
   {
    "run": "1440x900 dark",
-   "check": "no control lies under another on the page (262 controls)",
+   "check": "no control lies under another on the page (263 controls)",
    "ok": true,
    "detail": ""
   },
@@ -1799,7 +1803,7 @@
   },
   {
    "run": "1440x900 dark",
-   "check": "no broken SVG among 666 elements",
+   "check": "no broken SVG among 748 elements",
    "ok": true,
    "detail": ""
   },
@@ -2016,6 +2020,42 @@
   {
    "run": "map controls",
    "check": "no console errors, warnings or page errors while using the controls",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "tribes",
+   "check": "The tribes are off at first; the Land view turns them on, frames the whole border of Numbers 34, draws the twelve shares and hides the tint and names of the Gospel regions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "tribes",
+   "check": "A tribe's card gives its passage, the towns named on its border with a certainty grade, the note that borders are approximate, and lights the share until it closes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "tribes",
+   "check": "A tap on a share opens that tribe's card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "tribes",
+   "check": "A stop's card names the tribe whose land it lay in, and the name opens that tribe, which lists the stop again",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "tribes",
+   "check": "Turning the tribes off brings back the Gospel regions, and the choice lasts a reload",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "run": "tribes",
+   "check": "no console errors, warnings or page errors with the tribes on the map",
    "ok": true,
    "detail": ""
   },

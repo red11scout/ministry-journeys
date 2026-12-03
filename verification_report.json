@@ -15,18 +15,19 @@
       "festivals": 6,
       "differences": 17,
       "assumptions": 10,
-      "citations": 79,
+      "citations": 80,
       "calibration": 5,
-      "method": 7
+      "method": 7,
+      "territories": 13
     },
     "segments": 130
   },
   "references": {
-    "checked": 1249,
+    "checked": 1315,
     "broken": []
   },
   "scripture": {
-    "references_checked": 1079,
+    "references_checked": 1181,
     "note": "Each is parsed and checked against the chapter and verse counts of its book."
   },
   "parity": {
@@ -238,7 +239,7 @@
     "legs": 59
   },
   "inputs": {
-    "source_sha256": "51b1e7c3159a52ff49f2502529b3c21a556d03b6027a6eb5adcb49d7129c9bcd",
+    "source_sha256": "a46956dedcce35660a24f5b65a920af0cb4fab4ac39863cbe2eccb853293c89c",
     "files": [
       "build_data.py",
       "schema.py",
@@ -246,6 +247,7 @@
       "source/notes.py",
       "source/places.py",
       "source/stops.py",
+      "source/tribes.py",
       "verify_hf.mjs",
       "voice.py"
     ]
