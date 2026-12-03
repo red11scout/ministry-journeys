@@ -169,6 +169,55 @@ svg:not(.zoomed) .leg { stroke-width: 1.2; } svg:not(.zoomed) .leg.done { stroke
 .key li { display: flex; align-items: center; gap: 9px; }
 .key svg { width: 22px; height: 14px; flex: none; overflow: visible; }
 .key .note { color: var(--ink-3); font-size: 12px; line-height: 1.35; padding-top: 5px; border-top: 1px solid var(--line); }
+.key { max-height: min(62vh, 360px); overflow-y: auto; overscroll-behavior: contain; }
+.key li.layers { display: grid; gap: 0; padding-bottom: 6px; margin-bottom: 2px; border-bottom: 1px solid var(--line); }
+.layers b { font: 650 11px/1 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding: 2px 0 4px; }
+.lay { display: flex; align-items: center; gap: 9px; min-height: 36px; text-align: left; font: 520 13px/1.2 var(--font); border-radius: 8px; margin: 0 -6px; padding: 0 6px; }
+.lay:hover { background: var(--panel); }
+.lay i { width: 30px; height: 18px; flex: none; border-radius: 9px; background: var(--line-2); position: relative; transition: background .2s; }
+.lay i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); transition: transform .2s var(--ease); }
+.lay[aria-pressed="true"] i { background: var(--ink); } .lay[aria-pressed="true"] i::after { transform: translateX(12px); }
+svg.no-roads #g-legs, svg.no-roads #g-chev, svg.no-tint #g-zones, svg.no-towns #g-refs { display: none; }
+#full[aria-pressed="true"] .i-expand, #full[aria-pressed="false"] .i-shrink { display: none; }
+.pintip { position: absolute; z-index: 4; pointer-events: none; background: var(--inverse); color: var(--on-inverse); border-radius: 10px; padding: 7px 10px; font: 500 12.5px/1.4 var(--font); box-shadow: var(--shadow); max-width: 240px; white-space: nowrap; }
+.pintip b { font-weight: 680; }
+
+/* stepping, under the scrubber */
+.steprow { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 6px; }
+.steprow .icon-btn { border: 1px solid var(--line); }
+.steprow .icon-btn:disabled { opacity: .35; cursor: default; }
+.count { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 10px; align-items: center; min-height: 44px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 12px; text-align: left; min-width: 0; }
+.count:hover { background: var(--panel); }
+.count small { color: var(--ink-3); font: 560 11.5px/1.2 var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.count span { font: 620 14px/1.25 var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.count .i { grid-row: 1 / span 2; grid-column: 2; width: 18px; height: 18px; color: var(--ink-3); }
+
+/* go to a stop */
+dialog.goto { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; height: min(82dvh, 720px); margin: 0; padding: 0; border: 0; border-radius: 20px 20px 0 0; background: var(--bg); color: var(--ink); box-shadow: var(--shadow); flex-direction: column; overflow: hidden; }
+dialog.goto[open] { display: flex; }
+dialog.goto::backdrop { background: var(--scrim); }
+.g-head { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 8px 4px; padding: 14px 8px 10px 18px; border-bottom: 1px solid var(--line); }
+.g-head h2 { font-size: 19px; }
+.g-search { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-height: 44px; margin-right: 10px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--panel); }
+.g-search .i { width: 18px; height: 18px; color: var(--ink-3); flex: none; }
+.g-search input { flex: 1; min-width: 0; border: 0; background: none; font: 400 16px/1.3 var(--font); color: var(--ink); outline: none; }
+.g-search:focus-within { border-color: var(--ink); }
+.g-list { flex: 1; overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 6px 8px calc(16px + env(safe-area-inset-bottom)); list-style: none; }
+.g-stop { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: center; width: 100%; min-height: 52px; padding: 6px 10px; border-radius: 12px; text-align: left; }
+.g-stop:hover { background: var(--panel); }
+.g-stop .n { font: 620 13px/1 var(--font); color: var(--ink-3); text-align: right; font-variant-numeric: tabular-nums; }
+.g-stop b { display: block; font: 600 15px/1.3 var(--font); }
+.g-stop small { display: block; color: var(--ink-2); font-size: 13px; line-height: 1.35; }
+.g-list li.cur .g-stop { background: var(--panel); box-shadow: inset 3px 0 0 var(--ink); }
+.g-none { padding: 24px 20px; color: var(--ink-2); }
+
+/* the map full screen: the browser's own where it allows it, the whole window where it does not */
+html.mapfull, html.mapfull body { overflow: hidden; }
+html.mapfull .stage { position: fixed; inset: 0; z-index: 50; height: 100dvh; margin: 0; padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); background: var(--bg); gap: 8px; }
+html.mapfull .map { flex: 1; height: auto; min-height: 0; }
+html.mapfull .key { max-height: calc(100dvh - 200px); }
+.stage:fullscreen { width: 100%; height: 100%; }
+html.mapfull .hint { display: none; }
 .scale { position: absolute; right: 12px; top: 12px; z-index: 2; width: 80px; min-height: 20px; /* a fixed box, so names on the map can keep clear of it */ font: 550 10.5px/1 var(--font); color: var(--ink-2); display: grid; gap: 3px; justify-items: end; pointer-events: none; }
 .scale i { display: block; height: 5px; border: 1.5px solid var(--ink-2); border-top: 0; }
 
@@ -448,6 +497,9 @@ dialog.tour .btn { min-width: 76px; justify-content: center; }
   .toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 12px; font: 560 14px/1 var(--font); color: var(--ink-2); text-decoration: none; }
   .toc a:hover { background: var(--panel); color: var(--ink); }
   #phases { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; } /* room to show every phase at once */
+  dialog.goto { inset: 0; margin: auto; width: min(560px, 92vw); height: min(80dvh, 760px); border-radius: 16px; border: 1px solid var(--line); }
+  html.mapfull .shell > .stage { position: fixed; inset: 0; height: 100dvh; padding: 16px 20px; grid-row: auto; }
+  html.mapfull dialog.drawer { inset-block-start: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; scroll-behavior: auto !important; }
@@ -483,6 +535,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   <symbol id="i-wait" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-5.6 6.5-10.6a6.5 6.5 0 1 0-13 0C5.500 15.4 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.3"/></symbol>
   <symbol id="i-key" viewBox="0 0 24 24"><path d="M4.5 7h2M4.5 12h2M4.5 17h2M10 7h9.5M10 12h9.5M10 17h9.5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 4l8.5 4.5L12 13 3.5 8.5z"/><path d="M3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4.5 9.5v-5h5M19.5 9.5v-5h-5M4.5 14.5v5h5M19.5 14.5v5h-5"/></symbol>
+  <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9.5 4.5v5h-5M14.5 4.5v5h5M9.5 19.5v-5h-5M14.5 19.5v-5h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
 </svg>
 
 <a class="skip" href="#main">Skip to the map</a>
@@ -513,8 +569,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       </svg>
       <div class="scale" id="scale" aria-hidden="true"><span></span><i></i></div>
       <div class="mapctl keybox">
-        <div class="keyrow"><button class="pill" id="key-btn" type="button" aria-expanded="false" aria-controls="key"><svg class="i" style="width:16px;height:16px"><use href="#i-key"/></svg>Key</button><button class="pill on" id="map-filter" type="button" hidden></button></div>
+        <div class="keyrow"><button class="pill" id="key-btn" type="button" aria-expanded="false" aria-controls="key"><svg class="i" style="width:16px;height:16px"><use href="#i-layers"/></svg>Layers</button><button class="pill on" id="map-filter" type="button" hidden></button></div>
         <ul class="key" id="key" hidden>
+          <li class="layers" id="layers" role="group" aria-label="Show on the map"></li>
           <li><svg viewBox="0 0 22 14"><path d="M1 7h20" stroke="var(--route)" stroke-width="2" stroke-linecap="round"/></svg>Road, on foot</li>
           <li><svg viewBox="0 0 22 14"><path d="M1 7h20" stroke="var(--route)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/></svg>Boat crossing</li>
           <li><svg viewBox="0 0 22 14"><circle cx="11" cy="7" r="5" fill="var(--jewish)"/></svg>Jewish town</li>
@@ -535,7 +592,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       <div class="mapctl zoom">
         <button type="button" id="zoom-in" aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button>
         <button type="button" id="zoom-out" aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button>
+        <button type="button" id="full" aria-pressed="false" aria-label="Show the map full screen"><svg class="i i-expand"><use href="#i-expand"/></svg><svg class="i i-shrink"><use href="#i-shrink"/></svg></button>
       </div>
+      <div class="pintip" id="pintip" hidden></div>
     </div>
     <div class="transport" id="transport">
       <button class="play" id="play" type="button" aria-pressed="false" aria-label="Play the journey"><svg class="i solid i-play"><use href="#i-play"/></svg><svg class="i solid i-pause"><use href="#i-pause"/></svg></button>
@@ -544,6 +603,11 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         <input id="scrub" type="range" min="0" max="64" step="1" value="64" aria-label="Position in the journey">
       </div>
       <button class="speed" id="speed" type="button" aria-label="Playback speed, 1 times">1×</button>
+    </div>
+    <div class="steprow" id="steprow">
+      <button class="icon-btn" id="prev" type="button" aria-label="Previous stop"><svg class="i"><use href="#i-left"/></svg></button>
+      <button class="count" id="count" type="button" aria-haspopup="dialog" aria-label="Go to a stop"><small id="count-n"></small><span id="count-t"></span><svg class="i"><use href="#i-search"/></svg></button>
+      <button class="icon-btn" id="next" type="button" aria-label="Next stop: walk the road there"><svg class="i"><use href="#i-right"/></svg></button>
     </div>
     <div class="chips" id="phases" role="group" aria-label="Jump to a phase"></div>
   </section>
@@ -603,6 +667,15 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 <dialog class="tour" id="tour" aria-label="Guided tour">
   <p id="tour-text"></p>
   <div class="ctl"><span id="tour-count"></span><button class="btn quiet" id="tour-skip" type="button">Skip</button><button class="btn" id="tour-next" type="button">Next</button></div>
+</dialog>
+<dialog class="goto" id="goto" aria-labelledby="goto-title">
+  <div class="g-head">
+    <h2 id="goto-title">Go to a stop</h2>
+    <button class="icon-btn" id="goto-close" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    <label class="g-search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="goto-q" type="search" placeholder="A place, an event or a verse" aria-label="Search the stops" autocomplete="off" spellcheck="false"></label>
+  </div>
+  <ol class="g-list" id="goto-list"></ol>
+  <p class="g-none" id="goto-none" hidden>No stop matches.</p>
 </dialog>
 <div class="tip" id="tip" hidden></div>
 <noscript><p style="padding:24px">This page draws its map and runs its formulas with JavaScript. Please turn it on to see the journey.</p></noscript>
@@ -1041,7 +1114,8 @@ const ZONES = [
   ['gentile', [[33.75, 35.4], [33.72, 35.62], [33.45, 35.5], [33.25, 35.42], [33.1, 35.28], [32.95, 35.2], [32.8, 35.13], [32.72, 35.02], [32.8, 34.93], [33, 35.02], [33.25, 35.12], [33.5, 35.28]]],
   ['mixed', [[33.42, 35.62], [33.45, 36.05], [32.95, 36.05], [32.9, 35.68], [32.89, 35.63], [33.05, 35.64], [33.25, 35.64]]],
 ];
-const REFS = [['Tiberias', 32.79, 35.54], ['Sepphoris', 32.752, 35.279], ['Hippos', 32.779, 35.659], ['Gadara', 32.655, 35.678], ['Pella', 32.449, 35.615], ['Gerasa', 32.281, 35.891], ['Caesarea', 32.5, 34.892], ['Joppa', 32.053, 34.75], ['Ptolemais', 32.921, 35.068], ['Machaerus', 31.567, 35.624], ['Bethlehem', 31.705, 35.207]];
+const REFS = [['Tiberias', 32.79, 35.54], ['Sepphoris', 32.752, 35.279], ['Hippos', 32.779, 35.659], ['Gadara', 32.655, 35.678], ['Pella', 32.449, 35.615], ['Gerasa', 32.281, 35.891], ['Caesarea', 32.5, 34.892], ['Joppa', 32.053, 34.75], ['Ptolemais', 32.921, 35.068], ['Machaerus', 31.567, 35.624], ['Bethlehem', 31.705, 35.207],
+  ['Sebaste', 32.276, 35.195], ['Hebron', 31.524, 35.11], ['Lydda', 31.951, 34.888], ['Ashkelon', 31.664, 34.546], ['Gamla', 32.903, 35.74]];
 const REGIONS = [ // each name has a few spots to choose from; the one with the least road under it wins
   [['GALILEE'], [[33, 35.38], [33.1, 35.3], [32.94, 35.24], [32.63, 35.2]]],
   [['SAMARIA'], [[32.3, 35.15], [32.34, 35.08], [32.2, 35.12]]],
@@ -1093,6 +1167,11 @@ const pins = D.places.filter((p) => p.visited).map((p) => {
 const pinOf = Object.fromEntries(pins.map((pin) => [pin.p.id, pin]));
 const labelItems = [];
 const chevs = [];
+// What the map shows. Each layer is a class on the SVG, and the names of a hidden layer take no room.
+const LAYERS = [['roads', 'Roads'], ['names', 'Place names'], ['towns', 'Other towns of the day'], ['regions', 'Region names'], ['tint', 'Region tint']];
+const layer = Object.fromEntries(LAYERS.map(([id]) => [id, true]));
+try { Object.assign(layer, JSON.parse(store.get('layers') || '{}')); } catch (e) { /* a stored value from an older page: keep the defaults */ }
+const LAYER_OF = { place: () => layer.names, ref: () => layer.towns, region: () => layer.regions, water: () => layer.regions };
 let ctrlBoxes = [];
 
 function shape(culture) {
@@ -1120,7 +1199,9 @@ function buildMap() {
     pin.g = s('g', { class: 'pin ' + p.culture.toLowerCase(), id: 'pin-' + p.id, role: 'button', 'aria-label': `${p.name}, ${p.culture} town, ${n} ${n === 1 ? 'stop' : 'stops'}` },
       s('circle', { class: 'hit', r: 22 }), s('circle', { class: 'more', r: 9.5 }), s('circle', { class: 'ring', r: 12.5 }), shape(p.culture),
       p.id === 'jerusalem' && s('path', { class: 'feast', d: 'M0-8V-22l9.5 3.5-9.5 3.5' }));
-    pin.g.addEventListener('click', () => tapPin(pin));
+    pin.g.addEventListener('click', () => { pinTip(pin, false); tapPin(pin); });
+    pin.g.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pinTip(pin, true); });
+    pin.g.addEventListener('pointerleave', () => pinTip(pin, false));
     add({ kind: 'place', pin, x: pin.x, y: pin.y, lines: NAMES[p.id] || [p.name], cls: 'lbl', size: 11.5, font: '560 11.5px "Libre Franklin"', prio: (TOP.has(p.id) ? 2000 : 1000) + pin.score, sides: LEFT.has(p.id) ? ['l', 'r', 'tl', 'bl', 'tr', 'br', 't', 'b'] : ['r', 'l', 'tr', 'br', 'tl', 'bl', 't', 'b'] });
   }
   [...pins].sort((a, b) => a.score - b.score).forEach((pin) => $('#g-pins').append(pin.g));
@@ -1174,7 +1255,7 @@ function decide(c = cam) {
   for (const it of [...labelItems].sort((a, b) => mine(b) - mine(a) || b.prio - a.prio)) {
     it.show = false;
     const home = it.pin ? it.pin.host : it, gaps = home === curHost ? [5, 11, 18] : [0]; // the stop in hand is always named: its name may stand off a little to find room
-    if ((it.minK && c.k < it.minK) || (it.maxK && c.k >= it.maxK) || (it.pin && home.named)) continue;
+    if ((it.minK && c.k < it.minK) || (it.maxK && c.k >= it.maxK) || (it.pin && home.named) || !(LAYER_OF[it.kind]() || mine(it))) continue; // with names off, the stop in hand keeps its name
     let best = null;
     (it.alts || [home]).forEach((at, spot) => {
       const X = sx(at.x, c), Y = sy(at.y, c);
@@ -1196,7 +1277,7 @@ function decide(c = cam) {
   for (const it of labelItems) {
     it.el.classList.toggle('off', !it.show);
     it.el.classList.toggle('cur', it.show && mine(it));
-    if (it.dot) it.dot.style.display = c.k >= it.minK ? '' : 'none';
+    if (it.dot) it.dot.style.display = c.k >= it.minK && layer.towns ? '' : 'none';
     if (it.show) it.el.setAttribute('text-anchor', it.anchor);
   }
 }
@@ -1376,7 +1457,7 @@ function resize(force) {
 }
 
 // ---------------------------------------------------------------- the timeline
-const T = { p: 0, playing: false, speed: 1, intro: false, inked: -2, raf: 0, hold: 0, last: 0, timer: 0 };
+const T = { p: 0, playing: false, speed: 1, intro: false, inked: -2, raf: 0, hold: 0, last: 0, timer: 0, until: -1 };
 const dur = stops.slice(1).map((x) => x.leg ? 520 + 150 * Math.sqrt(x.leg.route_miles) : 720);
 const cum = [];
 { let walk = 0, boat = 0, fest = 0, li = -1;
@@ -1426,6 +1507,9 @@ function paint() {
 function onStop(i, quiet) {
   scrub.value = i;
   scrub.setAttribute('aria-valuetext', `Stop ${i + 1} of ${N}: ${stops[i].title}, ${stops[i].place.name}`);
+  $('#count-n').textContent = `${i + 1} / ${N} · ${stops[i].place.name}`; $('#count-t').textContent = stops[i].title;
+  $('#count').setAttribute('aria-label', `Stop ${i + 1} of ${N}: ${stops[i].title}. Go to another stop.`);
+  $('#prev').disabled = i === 0; $('#next').disabled = i === N - 1;
   const ph = D.phases.findIndex((q) => q.id === stops[i].phase_id);
   $$('#phases .chip').forEach((c, j) => { c.setAttribute('aria-pressed', String(j === ph)); if (j === ph && !quiet && c.offsetParent) c.parentNode.scrollTo({ left: c.offsetLeft - 16, behavior: reduced.matches ? 'auto' : 'smooth' }); });
   $$('#stoplist .stop.cur').forEach((r) => r.classList.remove('cur'));
@@ -1442,7 +1526,11 @@ function tick(now) {
   if (now >= T.hold) {
     const i = Math.floor(T.p);
     T.p += dt * T.speed / dur[i];
-    if (T.p >= i + 1) { T.p = i + 1; T.hold = now + 420 / T.speed; if (T.p >= N - 1) { T.p = N - 1; onStop(N - 1); paint(); pause(); return; } onStop(T.p); }
+    if (T.p >= i + 1) {
+      T.p = i + 1; T.hold = now + 420 / T.speed;
+      if (T.p >= N - 1 || T.p === T.until) { onStop(T.p); paint(); pause(); return; } // the end, or the one stop a step asked for
+      onStop(T.p);
+    }
     paint();
   }
   T.raf = requestAnimationFrame(tick);
@@ -1459,6 +1547,7 @@ function play() {
   T.last = performance.now(); T.hold = T.last + 300; T.raf = requestAnimationFrame(tick);
 }
 function pause() {
+  T.until = -1;
   if (!T.playing) return;
   T.playing = false; cancelAnimationFrame(T.raf); clearInterval(T.timer);
   $('#play').setAttribute('aria-pressed', 'false'); $('#play').setAttribute('aria-label', 'Play the journey');
@@ -1500,6 +1589,117 @@ function buildTransport() {
   $('#zoom-in').addEventListener('click', () => zoomBy(1.8)); $('#zoom-out').addEventListener('click', () => zoomBy(1 / 1.8));
   $('#map-filter').addEventListener('click', () => setFilter(null));
   $('#key-btn').addEventListener('click', (e) => { const open = $('#key').hidden; $('#key').hidden = !open; e.currentTarget.setAttribute('aria-expanded', String(open)); });
+  $('#prev').addEventListener('click', () => stepBy(-1)); $('#next').addEventListener('click', () => stepBy(1));
+  $('#count').addEventListener('click', openGoto);
+  $('#full').addEventListener('click', () => setFull(!full));
+  buildLayers(); buildGoto();
+}
+
+// ---------------------------------------------------------------- stepping through the stops
+// Next walks the road to the next stop and halts there. Back jumps. Shift with an arrow key moves a whole phase.
+function stepBy(d) {
+  stopIntro(); dismissHint('scrub'); pause();
+  const i = Math.round(T.p), j = clamp(i + d, 0, N - 1);
+  if (j === i) return;
+  if (!view.pinned && view.mode !== 'follow') setView('follow');
+  if (d === 1 && !reduced.matches && j > i) { T.p = i; T.inked = -2; T.until = j; play(); } else seek(j);
+}
+function stepPhase(d) {
+  const i = Math.round(T.p), ph = D.phases.findIndex((q) => q.id === stops[i].phase_id);
+  const to = d < 0 && i > phaseStart[ph] ? phaseStart[ph] : phaseStart[clamp(ph + d, 0, D.phases.length - 1)];
+  stopIntro(); dismissHint('scrub');
+  if (!view.pinned && view.mode !== 'follow') setView('follow');
+  seek(to);
+}
+document.addEventListener('keydown', (e) => {
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target;
+  if (t.closest && t.closest('input, textarea, select, [contenteditable], #svg, dialog')) return; // fields, the map's own keys and open panels keep their keys
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const d = e.key === 'ArrowRight' ? 1 : -1; e.shiftKey ? stepPhase(d) : stepBy(d); }
+  else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); setFull(!full); }
+  else if (e.key === 'Escape' && full && !document.querySelector('dialog[open]')) setFull(false);
+});
+
+// ---------------------------------------------------------------- go to a stop
+const fold = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[\u2013\u2014]/g, '-');
+const goto = $('#goto');
+function buildGoto() {
+  const list = $('#goto-list');
+  for (const x of stops) {
+    const refs = x.events.flatMap((ev) => Object.values(ev.refs || {}));
+    x.hay = fold([x.title, x.place.name, x.place.modern, x.summary, ...x.events.map((ev) => ev.title), ...refs].join(' | '));
+    list.append(h('li', { 'data-i': x.i }, btn({ class: 'g-stop', onclick: () => { closeGoto(); stopIntro(); dismissHint('scrub'); if (!view.pinned && view.mode !== 'follow') setView('follow'); seek(x.i); } },
+      h('span', { class: 'n' }, x.seq), h('span', null, h('b', null, x.title), h('small', null, x.place.name + (refs.length ? ' · ' + refs[0] : ''))))));
+  }
+  $('#goto-q').addEventListener('input', filterGoto);
+  $('#goto-q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); /* else the same press lands on the button that opened this list */ const first = $('#goto-list li:not([hidden]) button'); if (first) first.click(); } });
+  $('#goto-close').addEventListener('click', closeGoto);
+  goto.addEventListener('click', (e) => { if (e.target === goto) closeGoto(); }); // a tap on the backdrop
+}
+function filterGoto() {
+  const words = fold($('#goto-q').value).split(/\s+/).filter(Boolean);
+  let shown = 0;
+  for (const li of $$('#goto-list li')) { const ok = words.every((w) => stops[+li.dataset.i].hay.includes(w)); li.hidden = !ok; shown += ok; }
+  $('#goto-none').hidden = shown > 0;
+}
+function openGoto() {
+  pause(); stopIntro();
+  $('#goto-q').value = ''; filterGoto();
+  const at = Math.round(T.p);
+  $$('#goto-list li').forEach((li) => li.classList.toggle('cur', +li.dataset.i === at));
+  goto.showModal();
+  const cur = $('#goto-list li.cur'); if (cur) cur.scrollIntoView({ block: 'center' });
+  if (matchMedia('(pointer: fine)').matches) $('#goto-q').focus(); else if (cur) cur.querySelector('button').focus();
+}
+function closeGoto() { if (goto.open) goto.close(); }
+
+// ---------------------------------------------------------------- full screen
+// Where the browser lets a page go full screen, the map does. iPhone Safari allows it only for video, so there the map fills the window instead, and Back leaves.
+const stage = $('.stage');
+let full = false, fake = false;
+const realFS = () => document.fullscreenElement || document.webkitFullscreenElement;
+function syncFull() {
+  root.classList.toggle('mapfull', full);
+  $('#full').setAttribute('aria-pressed', String(full));
+  $('#full').setAttribute('aria-label', full ? 'Leave full screen' : 'Show the map full screen');
+}
+function setFull(on) {
+  if (on === full) return;
+  if (on) {
+    const go = stage.requestFullscreen || stage.webkitRequestFullscreen;
+    const fallback = () => { fake = true; full = true; history.pushState({ mapfull: 1 }, ''); syncFull(); };
+    if (go && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+      try { const r = go.call(stage, { navigationUI: 'hide' }); if (r && r.catch) r.catch(fallback); } catch (err) { fallback(); }
+    } else fallback();
+  } else if (fake) history.back(); // popstate leaves
+  else if (realFS()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+}
+const onFS = () => { if (fake) return; full = !!realFS(); syncFull(); };
+document.addEventListener('fullscreenchange', onFS); document.addEventListener('webkitfullscreenchange', onFS);
+addEventListener('popstate', () => { if (fake) { fake = false; full = false; syncFull(); } });
+
+// ---------------------------------------------------------------- layers
+function applyLayers() {
+  for (const [id] of LAYERS) svg.classList.toggle('no-' + id, !layer[id]);
+  $$('#layers button').forEach((b) => b.setAttribute('aria-pressed', String(layer[b.dataset.layer])));
+  decide(); position();
+}
+function buildLayers() {
+  $('#layers').append(h('b', null, 'Show'), ...LAYERS.map(([id, name]) => btn({ class: 'lay', 'data-layer': id, 'aria-pressed': 'true', onclick: () => { layer[id] = !layer[id]; store.set('layers', JSON.stringify(layer)); applyLayers(); } }, h('i', { 'aria-hidden': 'true' }), name)));
+  for (const [id] of LAYERS) svg.classList.toggle('no-' + id, !layer[id]);
+  $$('#layers button').forEach((b) => b.setAttribute('aria-pressed', String(layer[b.dataset.layer])));
+}
+
+// ---------------------------------------------------------------- a pin's name under the mouse
+const pintip = $('#pintip');
+function pinTip(pin, on) {
+  if (!on || drag || pinch) { pintip.hidden = true; return; }
+  const n = pin.stops.map((q) => q.seq);
+  pintip.replaceChildren(h('b', null, pin.p.name), h('br'), `${pin.p.culture} town · ${n.length === 1 ? 'stop ' + n[0] : 'stops ' + n.join(', ')}`);
+  pintip.hidden = false;
+  const X = sx(pin.x), Y = sy(pin.y), w = pintip.offsetWidth, hh = pintip.offsetHeight;
+  pintip.style.left = clamp(X - w / 2, 6, W - w - 6) + 'px';
+  pintip.style.top = (Y - hh - 16 < 6 ? Y + 16 : Y - hh - 16) + 'px';
 }
 
 // ---------------------------------------------------------------- small parts used everywhere
@@ -2039,6 +2239,7 @@ document.fonts.ready.then(() => { measureLabels(); decide(); position(); });
 window.__mj = {
   audit, T, V, cam, view, F, seek, play, pause, openStop, inspect, setAssumption, setFilter, setView, tourStart, closeDrawer,
   totals: () => ({ ...V.totals }), legHours: () => [...V.hours], tourAt: () => tourAt, soFar: () => soFar(T.p), pins, legs,
+  stepBy, stepPhase, setFull, full: () => ({ on: full, fake }), layer, openGoto,
   restsOn: (ref) => assumptionsUnder(ref).map((a) => a.id), covered, labels: labelItems,
 };
 // First paint shows the land. Then the engine starts, and the journey is inked over the map.
