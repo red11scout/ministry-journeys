@@ -24,7 +24,7 @@ Live: https://ministry-journeys.vercel.app
 | Broken SVG | 0 |
 | Neon Postgres | The SQL sums of the legs equal the build's totals |
 
-This table is the build of 25 November. The gate now runs 315 checks, and the section on the publication of the source records runs of it on the file and on the live site.
+This table is the build of 25 November. The gate now runs 328 checks. The section on the publication of the source records runs of 315 checks, and the section on the map of 3 December records the later runs.
 
 The gate runs in Chrome 158 at 390x844 and 1440x900, each in light and dark. On the live site the journey is drawn 3.2 seconds after the page opens, and the formula engine starts in under a tenth of a second.
 
@@ -344,6 +344,31 @@ On 30 November you asked for two settings of the repository and for another depl
 - No lawyer read the license notice or the third-party notices. They follow my reading of the licenses, the audit and the reviews of 12 and 10 agents.
 - The settings of the repository, the merged branches and the older deploys are as the part on the release and the part after it describe them. Whether to change any of them is your call. Keep the repository public for as long as the site serves the page, because the page points to it for its source.
 
+## The map, 3 December 2026
+
+On 3 December you asked for a map with more controls and more detail, and for an overlay of the land and the tribes. Two pull requests built it, and both are live.
+
+### What changed
+
+- Pull request 5 added the controls. Previous and Next walk the road one stop at a time and halt there. A counter names the stop and opens a list of all 65, searchable by place, event or verse. The arrow keys step, Shift and an arrow step a phase, and F toggles full screen. Full screen uses the browser's own where it is offered. iPhone Safari offers it only for video, so there the map fills the window, and Back leaves. A Layers panel replaced the Key, with switches for roads, place names, other towns, region names and the region tint. On a desktop the mouse over a pin names the place and its stops. Five towns of the day joined the map: Sebaste, Hebron, Lydda, Ashkelon and Gamla.
+- Pull request 6 added the land of Numbers 34:1-12 and the twelve shares of Joshua 13 to 19. They live in `source/tribes.py`, pass through the schema and the build, and load into Neon as the table `territories`. A Land view frames the whole border, from the Brook of Egypt and Kadesh-barnea to Lebo-hamath and Hazar-enan. A tap on a share opens its card: the passage retold with chapter and verse, the towns named on its border with a grade of certainty, and the stops of the ministry inside it. Dan's move north is marked at Leshem. The land's card says why Reuben, Gad and half of Manasseh lie outside the border, and why Levi has no share. Each stop's card now names the tribe whose land it lay in. The build finds it with a test of point in polygon.
+- The cards retell each passage. They do not quote it, because I could not check the wording of the Berean Standard Bible here.
+- The borders follow Aharoni, and Rainey and Notley. They are approximate, and the page says so on every card. Four places in Numbers 34 cannot be placed: Mount Hor in the north, Shepham, Riblah and Ain. The land's card lists them without a position, and the line runs between the points that can be placed. `aharoni_land` is a new citation, and the support line of `rainey_notley` now names the tribal borders.
+- The coast on the map now runs north to Tripoli and south to the Brook of Egypt, so the whole land fits.
+- `qa_check.py` has two new runs. `map controls` has 7 checks and `tribes` has 6, so the gate now runs 328.
+
+### What I checked
+
+- The build verified both times: 0 schema errors, 0 broken references and exact parity between Pandas and HyperFormula. All 34 places he visited fall inside a share.
+- The gate passed 322 of 322 on the file for pull request 5 and 328 of 328 for pull request 6. I looked at screenshots on a phone and a desktop, in light and dark. Each preview deploy served the file of its branch byte for byte, apart from the feedback script Vercel adds to previews. The previews sit behind Vercel's login, so the gate did not run on them.
+- After each merge, production deployed from `main` on its own. The live page matched the merged `index.html` byte for byte. I tagged the merges `live-2026-12-03` and `live-2026-12-03b`. The gate then passed on the live site, 322 of 322 and then 328 of 328. `qa/qa_report.live.json` holds the second run.
+- I loaded Neon again after pull request 6. The loader replaced the schema `ministry` in one transaction, and the SQL totals matched the build. The table `territories` holds the land and the twelve shares, with 80 named points between them. No place he visited lacks a tribe.
+- No review of agents read this work. The checks above are mine and the gate's.
+
+### What else changed
+
+- I linked the Vercel project to this repository with the Vercel CLI. Preview deploys and deploys of `main` now come from Git, and `README.md` says so.
+
 ## Not verified, and the calls that are yours
 
 - Scholar attributions and citations were checked in the second read against web pages, public-domain texts, reviews and catalog records, as far as the readers could reach them. For many works no reader opened the book. The section above lists what they could not reach.
@@ -352,5 +377,5 @@ On 30 November you asked for two settings of the repository and for another depl
 - The publication went into `main` on 29 November, as pull request 2 from the branch `license/gpl-3-publication`. I deployed from its merge commit and tagged that commit `live-2026-11-29`. A third pull request, from the branch `docs/record-gpl-publication`, records the release. It changes this report, `README.md`, the record, the gate's report on the live site and `qa/last_run.live.txt`. It changes no file the site serves, so the tag still names the commit the page was built from. On 30 November I deployed `main` again and tagged it `live-2026-11-30`. A fourth pull request, from the branch `docs/record-30-november`, records that deploy and the two settings you had me turn on. It changes this report only.
 - Yours to settle from the second read: the 258 judgment calls, the translation words at stops 16, 46, 49, 53 and 54, the three confirmed findings I did not apply (the other views on the order of the temptations, the Text label on leg 10 and the John parallel for the mocking at stop 57), the labels of legs 20 and 30, the reworded captions, the two map points, the two sentences on the Table of Christ, the phrase 'to the disciples' in the note on the Sermon on the Mount and the Sermon on the Plain, and the wording of the three fields the sweep changed.
 - HyperFormula is GPL-3.0-only, and the page ships it. Pull request 2 published the project's source under the same license. The section on the publication says what changed, records the release and the changes of 30 November, names what I left in place and lists five things that are yours to settle.
-- The map outlines are drawn by hand and are approximate. The page says so.
+- The map outlines are drawn by hand and are approximate. The page says so. The tribal borders are approximate too, and every card says so.
 - The model's road to Emmaus is 21.2 percent short of Luke's sixty stadia. That row is shown and is not enforced, because the site is disputed and the page grades it Uncertain.
